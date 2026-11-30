@@ -1,0 +1,25 @@
+FROM node:22-alpine AS base
+WORKDIR /app
+RUN corepack enable
+
+FROM base AS deps
+COPY package.json yarn.lock .yarnrc.yml ./
+COPY .yarn ./.yarn
+COPY apps/web/package.json ./apps/web/package.json
+COPY apps/mobile/package.json ./apps/mobile/package.json
+COPY publisher/package.json ./publisher/package.json
+RUN yarn install --immutable
+
+FROM base AS build
+COPY --from=deps /app /app
+COPY . .
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN yarn workspace web build
+
+FROM base AS run
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+WORKDIR /app
+COPY --from=build /app /app
+EXPOSE 3000
+CMD ["yarn", "workspace", "web", "start"]
