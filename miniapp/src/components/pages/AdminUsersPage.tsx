@@ -171,7 +171,7 @@ export default function AdminUsersPage() {
         Array.from(selectedUsers).map((userId) =>
           fetch(`/api/users/${userId}`, {
             method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
             body: JSON.stringify({ assignedRegionId: bulkRegion }),
           })
         )
@@ -202,7 +202,7 @@ export default function AdminUsersPage() {
     try {
       const res = await fetch(`/api/users/${editingUser.id}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({
           role: selectedRole,
           assignedRegionId: selectedRegion || null,
@@ -217,9 +217,11 @@ export default function AdminUsersPage() {
         toast.success('Пользователь обновлён');
       } else {
         hapticFeedback('error');
+        toast.error(d.error || 'Не удалось обновить пользователя');
       }
     } catch (err) {
       hapticFeedback('error');
+      toast.error('Не удалось обновить пользователя');
       console.error(err);
     }
   };
