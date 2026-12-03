@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useNavigation, type PageState } from '@/contexts/NavigationContext';
-import { Home, FolderOpen, CheckSquare, User, Plus } from 'lucide-react';
+import { Home, FolderOpen, CheckSquare, User, Plus, X } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQueryClient } from '@tanstack/react-query';
 import QuickActionsSheet from '@/components/QuickActionsSheet';
@@ -17,6 +17,10 @@ import {
   showAlert,
   openLink,
   getTelegramWebApp,
+  showMainButton,
+  hideMainButton,
+  showSecondaryButton,
+  hideSecondaryButton,
 } from '@/lib/telegram-auth';
 
 type SimpleState = Extract<PageState, { page: 'home' | 'campaigns' | 'tasks' | 'profile' }>;
@@ -48,24 +52,32 @@ export default function BottomNavigation() {
   const { token } = useAuth();
   const queryClient = useQueryClient();
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
   const [createTaskOpen, setCreateTaskOpen] = useState(false);
   const [createEventOpen, setCreateEventOpen] = useState(false);
   const [uploadFileOpen, setUploadFileOpen] = useState(false);
   const [scanQROpen, setScanQROpen] = useState(false);
 
-  // ── Detect Telegram MainButton visibility ──────────────────────────────
-  // When any page shows the MainButton, push our nav up by 56 px so it
-  // doesn't overlap the native button (which sits at the very bottom).
-  const [mainButtonVisible, setMainButtonVisible] = useState(false);
-
+  // Native Telegram buttons: Secondary = Menu, Main = Actions
   useEffect(() => {
-    const poll = setInterval(() => {
-      const webApp = getTelegramWebApp();
-      setMainButtonVisible(webApp?.MainButton?.isVisible ?? false);
-    }, 1000);
-    return () => clearInterval(poll);
-  }, []);
-  // ─────────────────────────────────────────────────────────────────────
+    if (sheetOpen || navOpen) {
+      hideMainButton();
+      hideSecondaryButton();
+      return;
+    }
+    showSecondaryButton('☰ Меню', () => {
+      hapticSelection();
+      setNavOpen(true);
+    });
+    showMainButton('＋ Действия', () => {
+      hapticFeedback('medium');
+      setSheetOpen(true);
+    });
+    return () => {
+      hideMainButton();
+      hideSecondaryButton();
+    };
+  }, [sheetOpen, navOpen, current.page]);
 
   const handleQRScan = async (data: string) => {
     setScanQROpen(false);
@@ -113,7 +125,6 @@ export default function BottomNavigation() {
         if (btn === 'open' && isHttp) openLink(data);
       }
     } catch {
-      // Not a URL or parsing/network issue — show raw content and allow opening if it's a link
       hapticFeedback('medium');
       const isHttp = /^https?:\/\//i.test(data);
       const btn = await showPopup({
@@ -141,72 +152,47 @@ export default function BottomNavigation() {
 
   return (
     <>
-      {/* Floating nav container — rises 56 px when Telegram MainButton is visible */}
-      <div
-        className="fixed bottom-0 left-0 right-0 z-50 flex items-end justify-center gap-3 px-4 transition-all duration-200"
-        style={{
-          paddingBottom: mainButtonVisible
-            ? 'calc(env(safe-area-inset-bottom) + 72px)'
-            : 'calc(env(safe-area-inset-bottom) + 16px)',
-        }}
-      >
-        {/* Main pill */}
-        <div
-          className="flex items-center gap-1 px-3 py-2 rounded-[40px]"
-          style={{
-            background: 'rgba(180, 180, 185, 0.55)',
-            backdropFilter: 'blur(20px)',
-            WebkitBackdropFilter: 'blur(20px)',
-            boxShadow: '0 4px 24px rgba(0,0,0,0.25)',
-            borderTop: '1px solid rgba(255,255,255,0.38)',
-            borderBottom: '1px solid rgba(255,255,255,0.38)',
-          }}
-        >
-          {navItems.map(({ state, icon: Icon }) => {
-            const active = isActive(state.page);
-            return (
-              <button
-                key={state.page}
-                onClick={() => {
-                  if (current.page !== state.page) {
-                    hapticSelection();
-                    navigate(state);
-                  }
-                }}
-                className="flex items-center justify-center w-14 h-14 rounded-full transition-all"
-                style={
-                  active ? { background: '#ffffff', boxShadow: '0 2px 12px rgba(0,0,0,0.18)' } : {}
-                }
-              >
-                <Icon
-                  size={24}
-                  strokeWidth={active ? 2.5 : 2}
-                  color={active ? '#1a1a1a' : 'rgba(255,255,255,0.85)'}
-                />
+      {navOpen && (
+        <div className="fixed inset-0 bg-black/60 z-50 backdrop-blur-sm" onClick={() => setNavOpen(false)}>
+          <div
+            className="fixed bottom-0 left-0 right-0 rounded-t-3xl bg-[#1c1c1e] border-t border-gray-700/50 px-5 pt-4 z-50"
+            style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 24px)' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-10 h-1 bg-gray-600 rounded-full mx-auto mb-5" />
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="text-lg font-semibold text-[#d7d7d7]">Навигация</h2>
+              <button onClick={() => setNavOpen(false)} className="w-8 h-8 flex items-center justify-center rounded-full bg-white/10 text-gray-400">
+                <X size={16} />
               </button>
-            );
-          })}
+            </div>
+            <div className="space-y-2">
+              {navItems.map(({ state, icon: Icon }) => {
+                const active = isActive(state.page);
+                const labels: Record<string, string> = { home: 'Главная', campaigns: 'Файлы', tasks: 'Задачи', profile: 'Профиль' };
+                return (
+                  <button
+                    key={state.page}
+                    onClick={() => {
+                      hapticSelection();
+                      navigate(state);
+                      setNavOpen(false);
+                    }}
+                    className={`w-full flex items-center gap-4 p-4 rounded-2xl border transition-all ${
+                      active ? 'bg-blue-500/15 border-blue-500/30' : 'bg-white/5 border-gray-700/50'
+                    }`}
+                  >
+                    <Icon size={22} strokeWidth={active ? 2.5 : 2} color={active ? '#60a5fa' : 'rgba(255,255,255,0.85)'} />
+                    <span className={`text-sm font-semibold ${active ? 'text-blue-300' : 'text-[#d7d7d7]'}`}>
+                      {labels[state.page] || state.page}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
-
-        {/* Separate + button */}
-        <button
-          onClick={() => {
-            hapticFeedback('medium');
-            setSheetOpen(true);
-          }}
-          className="flex items-center justify-center w-18 h-18 rounded-full flex-shrink-0 transition-all active:scale-95"
-          style={{
-            background: 'rgba(180, 180, 185, 0.55)',
-            backdropFilter: 'blur(20px)',
-            WebkitBackdropFilter: 'blur(20px)',
-            boxShadow: '0 4px 24px rgba(0,0,0,0.25)',
-            borderTop: '1px solid rgba(255,255,255,0.38)',
-            borderBottom: '1px solid rgba(255,255,255,0.38)',
-          }}
-        >
-          <Plus size={26} strokeWidth={2.5} color="rgba(255,255,255,0.9)" />
-        </button>
-      </div>
+      )}
 
       <QuickActionsSheet
         isOpen={sheetOpen}
