@@ -61,7 +61,7 @@ export default function BottomNavigation() {
 
   // Native Telegram buttons: Secondary = Menu, Main = Actions
   useEffect(() => {
-    setBottomBarColor('#2C2C2E');
+    setBottomBarColor('#000000');
     if (sheetOpen || navOpen) {
       hideMainButton();
       hideSecondaryButton();
@@ -157,7 +157,7 @@ export default function BottomNavigation() {
       {navOpen && (
         <div className="fixed inset-0 bg-gray-600 z-50 backdrop-blur-sm" onClick={() => setNavOpen(false)}>
           <div
-            className="fixed bottom-0 left-0 right-0 rounded-t-3xl bg-[#2C2C2E] border-t border-gray-700/50 px-5 pt-4 z-50"
+            className="fixed bottom-0 left-0 right-0 rounded-t-3xl bg-[#1c1c1e] border-t border-gray-800 px-5 pt-4 z-50"
             style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 24px)' }}
             onClick={(e) => e.stopPropagation()}
           >
