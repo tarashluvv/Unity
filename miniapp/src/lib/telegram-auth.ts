@@ -892,6 +892,12 @@ export function getContentSafeAreaInset(): ContentSafeAreaInset | null {
   return webApp?.contentSafeAreaInset || null;
 }
 
+export function isDesktopApp(): boolean {
+  if (typeof window === 'undefined') return false;
+  const w = window as any;
+  return Boolean(w.__TAURI_INTERNALS__ || w.__TAURI__ || /Tauri/i.test(navigator.userAgent));
+}
+
 // ==================== Event Handling ====================
 
 export function onEvent(eventType: TelegramWebAppEvent, handler: (...args: any[]) => void) {

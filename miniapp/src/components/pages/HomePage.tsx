@@ -6,7 +6,7 @@ import { useNavigation } from "@/contexts/NavigationContext";
 import { useQuery } from "@tanstack/react-query";
 import {
   Search,
-  BarChart3,
+  FolderOpen,
   Shield,
   Download,
   Eye,
@@ -242,14 +242,14 @@ export default function HomePage() {
           <button
             onClick={() => {
               hapticSelection();
-              navigate({ page: "analytics" });
+              navigate({ page: "campaigns" });
             }}
             className="rounded-3xl p-4 flex flex-col items-center gap-2 hover:opacity-80 transition-all"
             style={glassStyle}
           >
-            <BarChart3 size={24} className="text-green-400" />
+            <FolderOpen size={24} className="text-green-400" />
             <span className="text-xs text-[#d7d7d7] text-center">
-              Аналитика
+              Файлы
             </span>
           </button>
 

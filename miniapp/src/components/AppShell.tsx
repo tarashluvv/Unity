@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigation } from '@/contexts/NavigationContext';
 import BottomNavigation from '@/components/BottomNavigation';
+import SideNavigation from '@/components/SideNavigation';
+import { isDesktopApp } from '@/lib/telegram-auth';
 import { X } from 'lucide-react';
 
 import AuthPage from '@/components/pages/AuthPage';
@@ -133,11 +135,13 @@ export default function AppShell() {
     }
   };
 
-  const showBottomNav = PAGES_WITH_BOTTOM_NAV.has(current.page);
+  const desktop = mounted && isDesktopApp();
+  const showBottomNav = !desktop && PAGES_WITH_BOTTOM_NAV.has(current.page);
+  const showSideNav = desktop && current.page !== 'auth';
 
   return (
     <>
-      {sdkMissing && !bannerDismissed && (
+      {sdkMissing && !bannerDismissed && !desktop && (
         <div className="fixed top-0 left-0 right-0 z-[200] flex items-center justify-between px-4 py-2 bg-yellow-500/20 border-b border-yellow-500/30 backdrop-blur-sm">
           <p className="text-xs text-yellow-300 flex-1 text-center">
             Откройте через Telegram для полного функционала
@@ -150,7 +154,10 @@ export default function AppShell() {
           </button>
         </div>
       )}
-      {renderPage()}
+      {showSideNav && <SideNavigation />}
+      <div className={showSideNav ? 'pl-64 min-h-screen' : ''}>
+        {renderPage()}
+      </div>
       {showBottomNav && <BottomNavigation />}
     </>
   );
