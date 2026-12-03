@@ -107,14 +107,12 @@ export async function POST(request: NextRequest) {
 
     const phone_normalized = normalizePhone(phone);
     const fio_normalized = normalizeFio(`${last_name} ${first_name}`);
-    const full_name = `${last_name} ${first_name}`.trim();
-
     const result = await sql`
       INSERT INTO activists (
-        last_name, first_name, full_name, telegram, phone, phone_normalized, fio_normalized,
+        last_name, first_name, telegram, phone, phone_normalized, fio_normalized,
         city_id, region_id, birth_date, role_title, project, notes, created_by, status
       ) VALUES (
-        ${last_name}, ${first_name}, ${full_name}, ${telegram}, ${phone}, ${phone_normalized || null}, ${fio_normalized || null},
+        ${last_name}, ${first_name}, ${telegram}, ${phone}, ${phone_normalized || null}, ${fio_normalized || null},
         ${city_id}, ${region_id}, ${birth_date}, ${role_title}, ${project}, ${notes}, ${user.id}, ${'active'}
       ) RETURNING *
     `;

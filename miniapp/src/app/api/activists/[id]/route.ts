@@ -62,11 +62,9 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
 
   const phone_normalized = normalizePhone(phone);
   const fio_normalized = normalizeFio(`${last_name} ${first_name}`);
-  const full_name = `${last_name} ${first_name}`.trim();
-
   const result = await sql`
     UPDATE activists SET
-      last_name=${last_name}, first_name=${first_name}, full_name=${full_name},
+      last_name=${last_name}, first_name=${first_name},
       telegram=${telegram}, phone=${phone}, phone_normalized=${phone_normalized || null}, fio_normalized=${fio_normalized || null},
       city_id=${city_id}, region_id=${region_id}, birth_date=${birth_date}, role_title=${role_title},
       project=${project}, notes=${notes}, updated_at=NOW()
