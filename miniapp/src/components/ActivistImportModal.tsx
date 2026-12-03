@@ -46,7 +46,9 @@ export default function ActivistImportModal({ onClose, onSuccess }: { onClose: (
       const res = await fetch('/api/activists/import', { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: fd });
       const d = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(d.error || `Ошибка импорта (${res.status})`);
-      toast.success(`Импорт: создано ${d.created}, обновлено ${d.updated}, пропущено ${d.skipped}`);
+      const errCount = Array.isArray(d.errors) ? d.errors.length : 0;
+      if (errCount) toast.warning(`Импорт: создано ${d.created}, обновлено ${d.updated}, пропущено ${d.skipped}, ошибок ${errCount}. ${d.errors[0]?.error || ''}`);
+      else toast.success(`Импорт: создано ${d.created}, обновлено ${d.updated}, пропущено ${d.skipped}`);
       onSuccess();
     } catch (e: any) { toast.error(e.message || 'Ошибка'); }
     finally { setLoading(false); }

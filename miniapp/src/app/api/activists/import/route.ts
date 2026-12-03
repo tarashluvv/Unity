@@ -168,14 +168,14 @@ export async function POST(request: NextRequest) {
             last_name=${r.last_name}, first_name=${r.first_name},
             telegram=${r.telegram}, phone=${r.phone}, phone_normalized=${r.phone_normalized || null}, fio_normalized=${r.fio_normalized || null},
             city_id=${r.city_id}, region_id=${r.region_id}, birth_date=${r.birth_date}, role_title=${r.role_title}, project=${r.project},
-            full_name=${`${r.last_name} ${r.first_name}`.trim()}, position=${r.role_title}, updated_at=NOW()
+            full_name=${`${r.last_name} ${r.first_name}`.trim()}, updated_at=NOW()
           WHERE id=${Number(d.targetId)}
         `;
         updated++;
       } else if (d.action === 'create' || !r.conflict) {
         await sql`
-          INSERT INTO activists (last_name, first_name, full_name, telegram, phone, phone_normalized, fio_normalized, city_id, region_id, birth_date, role_title, project, created_by, position, status)
-          VALUES (${r.last_name}, ${r.first_name}, ${`${r.last_name} ${r.first_name}`.trim()}, ${r.telegram}, ${r.phone}, ${r.phone_normalized || null}, ${r.fio_normalized || null}, ${r.city_id}, ${r.region_id}, ${r.birth_date}, ${r.role_title}, ${r.project}, ${user.id}, ${r.role_title}, ${'active'})
+          INSERT INTO activists (last_name, first_name, full_name, telegram, phone, phone_normalized, fio_normalized, city_id, region_id, birth_date, role_title, project, created_by, status)
+          VALUES (${r.last_name}, ${r.first_name}, ${`${r.last_name} ${r.first_name}`.trim()}, ${r.telegram}, ${r.phone}, ${r.phone_normalized || null}, ${r.fio_normalized || null}, ${r.city_id}, ${r.region_id}, ${r.birth_date}, ${r.role_title}, ${r.project}, ${user.id}, ${'active'})
         `;
         created++;
       } else {
