@@ -21,6 +21,7 @@ import {
   hideMainButton,
   showSecondaryButton,
   hideSecondaryButton,
+  setBottomBarColor,
 } from '@/lib/telegram-auth';
 
 type SimpleState = Extract<PageState, { page: 'home' | 'campaigns' | 'tasks' | 'profile' }>;
@@ -60,6 +61,7 @@ export default function BottomNavigation() {
 
   // Native Telegram buttons: Secondary = Menu, Main = Actions
   useEffect(() => {
+    setBottomBarColor('#2C2C2E');
     if (sheetOpen || navOpen) {
       hideMainButton();
       hideSecondaryButton();
