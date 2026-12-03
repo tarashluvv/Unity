@@ -50,7 +50,7 @@ const adminPages = new Set(['admin-users', 'admin-activity']);
 
 export default function BottomNavigation() {
   const { current, navigate } = useNavigation();
-  const { token } = useAuth();
+  const { token, isAdmin } = useAuth();
   const queryClient = useQueryClient();
   const [sheetOpen, setSheetOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
@@ -84,6 +84,40 @@ export default function BottomNavigation() {
   const handleQRScan = async (data: string) => {
     setScanQROpen(false);
     try {
+      if (data.startsWith('login-request:')) {
+        const requestId = data.replace('login-request:', '').trim();
+        if (!requestId) return;
+        if (!isAdmin()) {
+          await showAlert('Только администратор может подтверждать вход по QR.');
+          return;
+        }
+        const ok = await showPopup({
+          title: 'Подтвердить вход?',
+          message: `Запрос входа: ${requestId.slice(0, 8)}...`,
+          buttons: [
+            { id: 'approve', type: 'default', text: 'Подтвердить' },
+            { id: 'reject', type: 'destructive', text: 'Отклонить' },
+            { type: 'cancel' },
+          ],
+        });
+        if (ok === 'approve' || ok === 'reject') {
+          const res = await fetch('/api/auth/password-login/resolve', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ request_id: requestId, action: ok === 'approve' ? 'approve' : 'reject' }),
+          });
+          const d = await res.json().catch(() => ({}));
+          if (res.ok) {
+            hapticFeedback('success');
+            await showAlert(ok === 'approve' ? 'Вход подтверждён' : 'Запрос отклонён');
+          } else {
+            hapticFeedback('error');
+            await showAlert(d.error || 'Ошибка подтверждения');
+          }
+        }
+        return;
+      }
+
       const parsed = new URL(data);
       const qrType = parsed.searchParams.get('qr');
       const fileId = parsed.searchParams.get('fileId');

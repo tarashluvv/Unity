@@ -6,6 +6,7 @@ import { useNavigation } from '@/contexts/NavigationContext';
 import PINModal from '@/components/PINModal';
 import { authenticateWithBiometric, getBiometricType, getTelegramWebApp } from '@/lib/telegram-auth';
 import { Fingerprint, ScanFace, ShieldCheck, ShieldX, KeyRound, Loader2 } from 'lucide-react';
+import QRCode from 'react-qr-code';
 
 type BiometricState = 'idle' | 'checking' | 'success' | 'failed' | 'unavailable' | 'access_denied';
 
@@ -140,7 +141,14 @@ export default function AuthPage() {
                   {fallbackStatus === 'approved' ? 'Одобрено, вход...' : fallbackStatus === 'rejected' ? 'Запрос отклонён администратором' : fallbackStatus === 'expired' ? 'Запрос истёк' : fallbackStatus}
                 </div>
               )}
-              {fallbackStatus === 'pending' && <div className="text-xs text-gray-400 text-center">Администратор получил уведомление в Telegram. Страница обновится после одобрения.</div>}
+              {fallbackStatus === 'pending' && requestId && (
+                <div className="space-y-3 text-center">
+                  <div className="bg-white p-3 rounded-2xl inline-block mx-auto">
+                    <QRCode value={`login-request:${requestId}`} size={160} />
+                  </div>
+                  <div className="text-xs text-gray-400">Администратор может отсканировать QR в приложении или ответить «Unity» в Telegram. Страница обновится после одобрения.</div>
+                </div>
+              )}
             </div>
           )}
         </div>
