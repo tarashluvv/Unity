@@ -68,7 +68,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     UPDATE activists SET
       last_name=${last_name}, first_name=${first_name}, full_name=${full_name},
       telegram=${telegram}, phone=${phone}, phone_normalized=${phone_normalized || null}, fio_normalized=${fio_normalized || null},
-      city_id=${city_id}, region_id=${region_id}, birth_date=${birth_date}, role_title=${role_title}, position=${role_title},
+      city_id=${city_id}, region_id=${region_id}, birth_date=${birth_date}, role_title=${role_title},
       project=${project}, notes=${notes}, updated_at=NOW()
     WHERE id=${id}
     RETURNING *

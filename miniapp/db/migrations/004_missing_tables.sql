@@ -48,3 +48,4 @@ CREATE INDEX IF NOT EXISTS idx_category_access_user_id ON category_access(user_i
 
 
 ALTER TABLE users ADD COLUMN IF NOT EXISTS profile_photo_url TEXT;
+ALTER TABLE activists ADD COLUMN IF NOT EXISTS position TEXT;

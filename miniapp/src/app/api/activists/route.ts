@@ -54,7 +54,7 @@ export async function GET(request: NextRequest) {
     if (cityId) { query += ` AND a.city_id = $${idx++}`; values.push(Number(cityId)); }
     if (regionId) { query += ` AND a.region_id = $${idx++}`; values.push(Number(regionId)); }
     if (project) { query += ` AND LOWER(COALESCE(a.project,'')) LIKE LOWER($${idx++})`; values.push(`%${project}%`); }
-    if (roleTitle) { query += ` AND LOWER(COALESCE(a.role_title, a.position,'')) LIKE LOWER($${idx++})`; values.push(`%${roleTitle}%`); }
+    if (roleTitle) { query += ` AND LOWER(COALESCE(a.role_title,'')) LIKE LOWER($${idx++})`; values.push(`%${roleTitle}%`); }
     if (search) {
       query += ` AND (
         LOWER(COALESCE(a.last_name,'')) LIKE LOWER($${idx}) OR
@@ -112,10 +112,10 @@ export async function POST(request: NextRequest) {
     const result = await sql`
       INSERT INTO activists (
         last_name, first_name, full_name, telegram, phone, phone_normalized, fio_normalized,
-        city_id, region_id, birth_date, role_title, project, notes, created_by, position, status
+        city_id, region_id, birth_date, role_title, project, notes, created_by, status
       ) VALUES (
         ${last_name}, ${first_name}, ${full_name}, ${telegram}, ${phone}, ${phone_normalized || null}, ${fio_normalized || null},
-        ${city_id}, ${region_id}, ${birth_date}, ${role_title}, ${project}, ${notes}, ${user.id}, ${role_title}, ${'active'}
+        ${city_id}, ${region_id}, ${birth_date}, ${role_title}, ${project}, ${notes}, ${user.id}, ${'active'}
       ) RETURNING *
     `;
     return Response.json({ activist: result[0] }, { status: 201 });
