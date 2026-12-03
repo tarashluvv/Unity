@@ -23,8 +23,8 @@ export default function ActivistImportModal({ onClose, onSuccess }: { onClose: (
       fd.append('file', file);
       fd.append('mode', 'preview');
       const res = await fetch('/api/activists/import', { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: fd });
-      const d = await res.json();
-      if (!res.ok) throw new Error(d.error || 'Ошибка импорта');
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(d.error || `Ошибка импорта (${res.status})`);
       setPreview(d.rows || []);
       const init: Record<string, Decision> = {};
       for (const r of d.rows || []) {
@@ -44,8 +44,8 @@ export default function ActivistImportModal({ onClose, onSuccess }: { onClose: (
       fd.append('mode', 'confirm');
       fd.append('decisions', JSON.stringify(decisions));
       const res = await fetch('/api/activists/import', { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: fd });
-      const d = await res.json();
-      if (!res.ok) throw new Error(d.error || 'Ошибка импорта');
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(d.error || `Ошибка импорта (${res.status})`);
       toast.success(`Импорт: создано ${d.created}, обновлено ${d.updated}, пропущено ${d.skipped}`);
       onSuccess();
     } catch (e: any) { toast.error(e.message || 'Ошибка'); }

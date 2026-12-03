@@ -79,18 +79,22 @@ async function parseRows(buffer: Buffer): Promise<Row[]> {
 }
 
 export async function POST(request: NextRequest) {
-  const user = await getUser(request);
-  if (!user) return unauthorized();
-  if (!isAdmin(user) && !isAnyHR(user)) return forbidden('No access');
+  try {
+    const user = await getUser(request);
+    if (!user) return unauthorized();
+    if (!isAdmin(user) && !isAnyHR(user)) return forbidden('No access');
 
-  const form = await request.formData();
-  const file = form.get('file');
-  const mode = String(form.get('mode') || 'preview'); // preview | confirm
-  const decisionsRaw = form.get('decisions');
-  if (!(file instanceof File)) return badRequest('file is required');
+    const form = await request.formData();
+    const file = form.get('file');
+    const mode = String(form.get('mode') || 'preview'); // preview | confirm
+    const decisionsRaw = form.get('decisions');
+    if (!(file instanceof File)) return badRequest('file is required');
+    if (file.name.toLowerCase().endsWith('.xls')) {
+      return badRequest('Формат .xls не поддерживается. Сохраните файл как .xlsx и попробуйте снова.');
+    }
 
-  const buffer = Buffer.from(await file.arrayBuffer());
-  const rows = await parseRows(buffer);
+    const buffer = Buffer.from(await file.arrayBuffer());
+    const rows = await parseRows(buffer);
 
   // Load cities for mapping
   const cities = await sql`SELECT id, name, region_id FROM cities` as any[];
@@ -182,5 +186,9 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  return Response.json({ success: true, mode: 'confirm', total: preview.length, created, updated, skipped, errors });
+    return Response.json({ success: true, mode: 'confirm', total: preview.length, created, updated, skipped, errors });
+  } catch (e: any) {
+    console.error('activists import error', e);
+    return Response.json({ error: e?.message || 'Import failed' }, { status: 500 });
+  }
 }
