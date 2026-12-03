@@ -47,7 +47,7 @@ async function parseRows(buffer: Buffer): Promise<Row[]> {
   const headers: string[] = [];
   headerRow.eachCell({ includeEmpty: true }, (cell, col) => { headers[col] = cellText(cell.value).toLowerCase(); });
 
-  const findCol = (...names: string[]) => headers.findIndex((h) => names.some((n) => h.includes(n)));
+  const findCol = (...names: string[]) => headers.findIndex((h) => !!h && names.some((n) => h.includes(n)));
   const cLast = findCol('фамилия');
   const cFirst = findCol('имя');
   const cTg = findCol('telegram', 'телеграм');
