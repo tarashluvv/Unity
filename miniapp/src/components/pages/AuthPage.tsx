@@ -94,8 +94,8 @@ export default function AuthPage() {
         const sd = await sr.json();
         if (sd.status === 'approved' && sd.token) {
           if (pollRef.current) clearInterval(pollRef.current);
-          localStorage.setItem('token', sd.token);
-          localStorage.setItem('user', JSON.stringify(sd.user));
+          localStorage.setItem('telegram_token', sd.token);
+          localStorage.setItem('telegram_user', JSON.stringify(sd.user));
           sessionStorage.setItem('session_verified', 'true');
           setFallbackStatus('approved');
           if (typeof refreshUser === 'function') await refreshUser();
