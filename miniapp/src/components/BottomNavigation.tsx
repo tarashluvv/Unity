@@ -153,7 +153,7 @@ export default function BottomNavigation() {
   return (
     <>
       {navOpen && (
-        <div className="fixed inset-0 bg-black/60 z-50 backdrop-blur-sm" onClick={() => setNavOpen(false)}>
+        <div className="fixed inset-0 bg-gray-600 z-50 backdrop-blur-sm" onClick={() => setNavOpen(false)}>
           <div
             className="fixed bottom-0 left-0 right-0 rounded-t-3xl bg-[#2C2C2E] border-t border-gray-700/50 px-5 pt-4 z-50"
             style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 24px)' }}
