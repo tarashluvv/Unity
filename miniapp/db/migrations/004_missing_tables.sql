@@ -46,3 +46,5 @@ CREATE INDEX IF NOT EXISTS idx_campaigns_city_id ON campaigns(city_id);
 CREATE INDEX IF NOT EXISTS idx_campaign_regions_campaign_id ON campaign_regions(campaign_id);
 CREATE INDEX IF NOT EXISTS idx_category_access_user_id ON category_access(user_id);
 
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS profile_photo_url TEXT;
