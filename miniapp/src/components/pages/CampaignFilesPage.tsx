@@ -141,7 +141,7 @@ export default function CampaignFilesPage({
         const accepted = await tgDownloadFile(file.file_url, file.file_name).catch(() => false);
         if (accepted) {
           hapticFeedback('success');
-          toast.success('???? ??????');
+          toast.success('Файл скачан');
           setDownloading(null);
           return;
         }
@@ -156,7 +156,7 @@ export default function CampaignFilesPage({
             body: JSON.stringify({ chatId, fileId: file.telegram_file_id, fileName: file.file_name }),
           });
           hapticFeedback('success');
-          toast.success('???? ????????? ? Telegram');
+          toast.success('Файл отправлен в Telegram');
           setDownloading(null);
           return;
         }

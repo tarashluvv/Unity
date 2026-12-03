@@ -14,7 +14,10 @@ function getPgPool() {
   if (!connectionString) {
     throw new Error('DATABASE_URL is not set');
   }
-  pgPool = new Pool({ connectionString });
+  pgPool = new Pool({
+    connectionString,
+    options: '-c client_encoding=UTF8',
+  });
   return pgPool;
 }
 

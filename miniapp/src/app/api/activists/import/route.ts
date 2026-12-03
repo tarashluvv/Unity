@@ -40,7 +40,7 @@ function parseDate(v: any): string | null {
 
 async function parseRows(buffer: Buffer): Promise<Row[]> {
   const wb = new ExcelJS.Workbook();
-  await wb.xlsx.load(buffer);
+  await wb.xlsx.load(buffer as any);
   const ws = wb.worksheets[0];
   if (!ws) return [];
   const headerRow = ws.getRow(1);

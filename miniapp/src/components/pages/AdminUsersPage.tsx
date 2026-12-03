@@ -124,8 +124,8 @@ export default function AdminUsersPage() {
       body: JSON.stringify({ request_id, action }),
     });
     const d = await res.json();
-    if (res.ok) { toast.success(action === 'approve' ? '???? ???????' : '?????? ????????'); queryClient.invalidateQueries({ queryKey: ['login-requests'] }); }
-    else toast.error(d.error || '??????');
+    if (res.ok) { toast.success(action === 'approve' ? 'Вход одобрен' : 'Запрос отклонён'); queryClient.invalidateQueries({ queryKey: ['login-requests'] }); }
+    else toast.error(d.error || 'Ошибка');
   };
 
   const filteredUsers = users.filter((u) => {
@@ -272,9 +272,9 @@ export default function AdminUsersPage() {
 
         {/* Login requests */}
         <div className="backdrop-blur-md bg-white/10 border border-gray-600/40 rounded-3xl p-4 space-y-3">
-          <h2 className="text-sm font-semibold text-[#d7d7d7]">??????? ?????????? ?????</h2>
+          <h2 className="text-sm font-semibold text-[#d7d7d7]">Запросы на вход</h2>
           {loginRequests.filter((r:any)=>r.status==='pending').length === 0 ? (
-            <p className="text-xs text-gray-500">??? ????????? ????????</p>
+            <p className="text-xs text-gray-500">Нет ожидающих запросов</p>
           ) : loginRequests.filter((r:any)=>r.status==='pending').map((r:any) => (
             <div key={r.id} className="flex items-center justify-between gap-2 bg-white/5 rounded-xl p-3">
               <div className="min-w-0">
@@ -282,8 +282,8 @@ export default function AdminUsersPage() {
                 <div className="text-xs text-gray-500">{new Date(r.requested_at).toLocaleString('ru-RU')} ? {r.client_type || 'web'}</div>
               </div>
               <div className="flex gap-2 flex-shrink-0">
-                <button onClick={() => resolveLogin(r.id,'approve')} className="px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs">????????</button>
-                <button onClick={() => resolveLogin(r.id,'reject')} className="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs">?????????</button>
+                <button onClick={() => resolveLogin(r.id,'approve')} className="px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs">Одобрить</button>
+                <button onClick={() => resolveLogin(r.id,'reject')} className="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs">Отклонить</button>
               </div>
             </div>
           ))}

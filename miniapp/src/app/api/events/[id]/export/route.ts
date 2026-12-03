@@ -77,7 +77,7 @@ export async function GET(
     const templateBuffer = await fs.readFile(resolvedTemplatePath);
 
     const workbook = new ExcelJS.Workbook();
-    await workbook.xlsx.load(templateBuffer);
+    await workbook.xlsx.load(templateBuffer as any);
     const ws = workbook.worksheets[0];
     if (!ws) return Response.json({ error: 'Template worksheet not found' }, { status: 500 });
 
@@ -92,7 +92,7 @@ export async function GET(
     if (photoBuffer) {
       try {
         const ext = (event.photo_url || '').toLowerCase().includes('.png') ? 'png' : 'jpeg';
-        const imageId = workbook.addImage({ buffer: photoBuffer, extension: ext as 'png' | 'jpeg' });
+        const imageId = workbook.addImage({ buffer: photoBuffer as any, extension: ext as 'png' | 'jpeg' });
         ws.addImage(imageId, 'K6:Q15');
       } catch (e) {
         console.error('Failed to insert event photo into export', e);

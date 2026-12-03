@@ -43,10 +43,10 @@ interface Event {
 }
 
 const EVENT_TYPE_META: Record<string, { emoji: string; color: string }> = {
-  '??????': { emoji: '??', color: 'text-purple-400 bg-purple-500/10 border-purple-500/30' },
-  '??????? ? ????????': { emoji: '??', color: 'text-blue-400 bg-blue-500/10 border-blue-500/30' },
-  '????????????': { emoji: '??', color: 'text-yellow-400 bg-yellow-500/10 border-yellow-500/30' },
-  '?????': { emoji: '??', color: 'text-green-400 bg-green-500/10 border-green-500/30' },
+  'Митинг': { emoji: '📢', color: 'text-purple-400 bg-purple-500/10 border-purple-500/30' },
+  'Встреча с жителями': { emoji: '🤝', color: 'text-blue-400 bg-blue-500/10 border-blue-500/30' },
+  'Консультация': { emoji: '💬', color: 'text-yellow-400 bg-yellow-500/10 border-yellow-500/30' },
+  'Акция': { emoji: '🎯', color: 'text-green-400 bg-green-500/10 border-green-500/30' },
 };
 
 const glassStyle = {
@@ -66,7 +66,7 @@ const cardStyle = {
   borderBottom: '1px solid rgba(255,255,255,0.08)',
 };
 
-const RU_MONTHS = ['??????','???????','?????','??????','???','????','????','???????','????????','???????','??????','???????'];
+const RU_MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 
 function formatEventDate(dateStr: string): string {
   // Parse without calling new Date() to avoid hydration mismatch
@@ -76,7 +76,7 @@ function formatEventDate(dateStr: string): string {
   return `${parseInt(day)} ${RU_MONTHS[parseInt(month) - 1]} ${year}${time ? ', ' + time : ''}`;
 }
 
-type TypeFilter = 'all' | '??????' | '??????? ? ????????' | '????????????' | '?????';
+type TypeFilter = 'all' | 'Митинг' | 'Встреча с жителями' | 'Консультация' | 'Акция';
 
 export default function EventsPage() {
   const { token, isAdmin, user } = useAuth();
@@ -176,11 +176,11 @@ export default function EventsPage() {
   };
 
   const typeFilters: { key: TypeFilter; label: string }[] = [
-    { key: 'all', label: '???' },
-    { key: '??????', label: '??????' },
-    { key: '??????? ? ????????', label: '???????' },
-    { key: '????????????', label: '????????.' },
-    { key: '?????', label: '?????' },
+    { key: 'all', label: 'Все' },
+    { key: 'Митинг', label: 'Митинг' },
+    { key: 'Встреча с жителями', label: 'Встреча' },
+    { key: 'Консультация', label: 'Консульт.' },
+    { key: 'Акция', label: 'Акция' },
   ];
 
   const headerOffset = 'calc(env(safe-area-inset-top) + 172px)';

@@ -269,13 +269,13 @@ export default function ProfilePage() {
   const getRoleInfo = () => {
     if (!user) return null;
     const roleMap: Record<string, { label: string; color: string }> = {
-      admin: { label: '?????????????', color: 'text-red-400' },
-      regional_hr: { label: '???????????? ????????', color: 'text-purple-400' },
-      city_hr: { label: '????????? ????????', color: 'text-teal-400' },
-      regional_manager: { label: '???????????? ????????', color: 'text-blue-400' },
-      hr_manager: { label: 'HR ????????', color: 'text-purple-400' },
-      view_only: { label: '?????? ????????', color: 'text-yellow-400' },
-      user: { label: '????????????', color: 'text-blue-400' },
+      admin: { label: 'Администратор', color: 'text-red-400' },
+      regional_hr: { label: 'Региональный HR', color: 'text-purple-400' },
+      city_hr: { label: 'Городской HR', color: 'text-teal-400' },
+      regional_manager: { label: 'Региональный менеджер', color: 'text-blue-400' },
+      hr_manager: { label: 'HR менеджер', color: 'text-purple-400' },
+      view_only: { label: 'Только просмотр', color: 'text-yellow-400' },
+      user: { label: 'Пользователь', color: 'text-blue-400' },
     };
     return roleMap[user.role] || roleMap.user;
   };
