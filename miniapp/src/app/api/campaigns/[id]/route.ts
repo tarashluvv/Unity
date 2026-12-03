@@ -10,7 +10,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const { id } = await params;
 
     const campaigns = await sql`
-      SELECT id, title, description, status, category_id, region_id, city_id, team_leader_name, created_at, updated_at
+      SELECT id, title, description, status, category_id, region_id, city_id, team_leader_name, team_leader_activist_id, created_at, updated_at
       FROM campaigns WHERE id = ${id}
     `;
 
@@ -41,9 +41,10 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
           status = COALESCE(${status}, status),
           city_id = COALESCE(${body.city_id || null}, city_id),
           team_leader_name = COALESCE(${body.team_leader_name || null}, team_leader_name),
+          team_leader_activist_id = COALESCE(${body.team_leader_activist_id || null}, team_leader_activist_id),
           updated_at = CURRENT_TIMESTAMP
       WHERE id = ${id}
-      RETURNING id, title, description, status, category_id, region_id, city_id, team_leader_name, created_at, updated_at
+      RETURNING id, title, description, status, category_id, region_id, city_id, team_leader_name, team_leader_activist_id, created_at, updated_at
     `;
 
     if (updated.length === 0)

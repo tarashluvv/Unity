@@ -140,10 +140,7 @@ export default function RegionDetailPage({
   const category = categories.find((c) => c.id === categoryId) || null;
   const region = regions.find((r) => r.id === regionId) || null;
   const isRepublican = category?.type === 'republican_teams';
-  const isDirect =
-    (category?.type === 'campus' &&
-      DIRECT_FILE_REGIONS.includes(region?.name?.toLowerCase() || '')) ||
-    isRepublican;
+  const isDirect = isRepublican;
   const isCampaigns = category?.type === 'campaigns';
   const isCampus = category?.type === 'campus';
 
@@ -156,7 +153,7 @@ export default function RegionDetailPage({
       const d = await res.json();
       return d.cities || [];
     },
-    enabled: !!token && (isCampaigns || (isCampus && !isDirect)),
+    enabled: !!token && (isCampaigns || isCampus),
   });
 
   const { data: allFiles = [] } = useQuery<FileItem[]>({
@@ -592,8 +589,8 @@ export default function RegionDetailPage({
           </>
         )}
 
-        {/* Campus type (non-direct): show cities → city-files */}
-        {isCampus && !isDirect && (
+        {/* Campus type: show cities → ГК (city-campaigns) */}
+        {isCampus && (
           <>
             <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 pl-1">Города</p>
             {campaignCities.map((city) => {
@@ -626,7 +623,7 @@ export default function RegionDetailPage({
                     <button
                       className="w-full flex items-center justify-between px-4 py-4 hover:bg-white/5 transition-all"
                       onClick={() =>
-                        navigate({ page: 'city-files', categoryId, regionId, cityId: city.id })
+                        navigate({ page: 'city-campaigns', categoryId, regionId, cityId: city.id })
                       }
                     >
                       <span className="text-[#d7d7d7] font-medium">{city.name}</span>

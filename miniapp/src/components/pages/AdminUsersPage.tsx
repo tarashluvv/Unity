@@ -18,7 +18,7 @@ import {
 function roleLabel(role: string) {
   const map: Record<string, string> = {
     admin: 'Администратор',
-    regional_manager: 'Рег. менеджер',
+    regional_manager: 'Региональный',
     view_only: 'Только чтение',
     user: 'Пользователь',
   };
@@ -482,7 +482,7 @@ export default function AdminUsersPage() {
                     Пользователь
                   </option>
                   <option value="regional_manager" className="bg-[#2c2c2e]">
-                    Рег. менеджер
+                    Региональный
                   </option>
                   <option value="admin" className="bg-[#2c2c2e]">
                     Администратор

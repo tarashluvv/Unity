@@ -177,7 +177,7 @@ export default function CityCampaignsPage({
         }}
       >
         <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 pl-1">
-          {category?.name || 'Кампании'}
+          ГК · Гражданские кампании
         </p>
 
         {campaigns.map((campaign) => {
@@ -276,7 +276,7 @@ export default function CityCampaignsPage({
 
         {campaigns.length === 0 && (
           <div className="text-center py-10">
-            <p className="text-gray-400 text-sm">Нет кампаний</p>
+            <p className="text-gray-400 text-sm">Нет гражданских кампаний</p>
           </div>
         )}
 
@@ -285,7 +285,7 @@ export default function CityCampaignsPage({
             onClick={() => setShowCreate(true)}
             className="w-full flex items-center justify-center gap-2 py-3 bg-blue-500/10 border border-blue-500/30 rounded-2xl text-blue-400 text-sm"
           >
-            <Plus size={18} /> Добавить кампанию
+            <Plus size={18} /> Добавить ГК
           </button>
         )}
       </div>

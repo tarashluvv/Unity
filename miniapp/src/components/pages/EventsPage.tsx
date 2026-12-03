@@ -43,10 +43,10 @@ interface Event {
 }
 
 const EVENT_TYPE_META: Record<string, { emoji: string; color: string }> = {
-  'Митинг': { emoji: '📢', color: 'text-purple-400 bg-purple-500/10 border-purple-500/30' },
-  'Встреча с жителями': { emoji: '🤝', color: 'text-blue-400 bg-blue-500/10 border-blue-500/30' },
-  'Консультация': { emoji: '💬', color: 'text-yellow-400 bg-yellow-500/10 border-yellow-500/30' },
-  'Акция': { emoji: '🎯', color: 'text-green-400 bg-green-500/10 border-green-500/30' },
+  'Идеологическое': { emoji: '🧭', color: 'text-purple-400 bg-purple-500/10 border-purple-500/30' },
+  'Развлекательное': { emoji: '🎉', color: 'text-pink-400 bg-pink-500/10 border-pink-500/30' },
+  'Спортивное': { emoji: '🏅', color: 'text-green-400 bg-green-500/10 border-green-500/30' },
+  'Встреча со Спикером': { emoji: '🎤', color: 'text-blue-400 bg-blue-500/10 border-blue-500/30' },
 };
 
 const glassStyle = {
@@ -76,7 +76,7 @@ function formatEventDate(dateStr: string): string {
   return `${parseInt(day)} ${RU_MONTHS[parseInt(month) - 1]} ${year}${time ? ', ' + time : ''}`;
 }
 
-type TypeFilter = 'all' | 'Митинг' | 'Встреча с жителями' | 'Консультация' | 'Акция';
+type TypeFilter = 'all' | 'Идеологическое' | 'Развлекательное' | 'Спортивное' | 'Встреча со Спикером';
 
 export default function EventsPage() {
   const { token, isAdmin, user } = useAuth();
@@ -177,10 +177,10 @@ export default function EventsPage() {
 
   const typeFilters: { key: TypeFilter; label: string }[] = [
     { key: 'all', label: 'Все' },
-    { key: 'Митинг', label: 'Митинг' },
-    { key: 'Встреча с жителями', label: 'Встреча' },
-    { key: 'Консультация', label: 'Консульт.' },
-    { key: 'Акция', label: 'Акция' },
+    { key: 'Идеологическое', label: 'Идеолог.' },
+    { key: 'Развлекательное', label: 'Развлек.' },
+    { key: 'Спортивное', label: 'Спорт' },
+    { key: 'Встреча со Спикером', label: 'Спикер' },
   ];
 
   const headerOffset = 'calc(env(safe-area-inset-top) + 172px)';

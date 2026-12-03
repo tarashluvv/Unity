@@ -7,7 +7,7 @@ import { X, Calendar, MapPin, Users, Image, ChevronDown, ChevronUp, Search } fro
 import { hapticFeedback, hapticSelection } from '@/lib/telegram-auth';
 import { toast } from 'sonner';
 
-const EVENT_TYPES = ['Митинг', 'Встреча с жителями', 'Консультация', 'Акция'];
+const EVENT_TYPES = ['Идеологическое', 'Развлекательное', 'Спортивное', 'Встреча со Спикером'];
 
 interface Props { onClose: () => void; onSuccess: () => void; }
 interface City { id: number; name: string; region_id: number; }

@@ -20,13 +20,15 @@ const categoryIcons: Record<string, any> = {
   campus: Building,
   bek: FileText,
   republican_teams: Users,
+  unity: Folder,
 };
 
 const typeOptions = [
   { value: 'campaigns', label: 'Кампании' },
-  { value: 'campus', label: 'Кампус (города)' },
-  { value: 'bek', label: 'БЕК (файлы)' },
+  { value: 'campus', label: 'Кампусы' },
+  { value: 'bek', label: 'БЭК' },
   { value: 'republican_teams', label: 'Республиканские команды' },
+  { value: 'unity', label: 'Unity' },
 ];
 
 export default function CampaignsPage() {

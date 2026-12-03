@@ -91,7 +91,7 @@ export default function CampaignDetailPage({ categoryId }: { categoryId: number 
       const d = await res.json();
       return d.files || [];
     },
-    enabled: !!token && category?.type === 'bek',
+    enabled: !!token && (category?.type === 'bek' || category?.type === 'unity'),
   });
 
   const handleDownload = async (file: FileItem) => {
@@ -175,6 +175,7 @@ export default function CampaignDetailPage({ categoryId }: { categoryId: number 
   const isCampaigns = category.type === 'campaigns';
   const isCampus = category.type === 'campus';
   const isBek = category.type === 'bek';
+  const isUnity = category.type === 'unity';
   const isRepublican = category.type === 'republican_teams';
   const showRegions = isCampaigns || isCampus || isRepublican;
   const canEditRegions = isRepublican || isAdmin();
@@ -324,7 +325,7 @@ export default function CampaignDetailPage({ categoryId }: { categoryId: number 
           </>
         )}
 
-        {isBek && (
+        {(isBek || isUnity) && (
           <>
             <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 pl-1">Файлы</p>
             {files.length === 0 ? (

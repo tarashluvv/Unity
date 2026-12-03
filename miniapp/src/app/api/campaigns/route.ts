@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
     const whereClause = queryParts.length > 0 ? 'WHERE ' + queryParts.join(' AND ') : '';
 
     const campaigns = await sql(
-      `SELECT c.id, c.title, c.description, c.status, c.category_id, c.region_id, c.city_id, c.team_leader_name, c.created_at,
+      `SELECT c.id, c.title, c.description, c.status, c.category_id, c.region_id, c.city_id, c.team_leader_name, c.team_leader_activist_id, c.created_at,
               COUNT(cr.id) as region_count
        FROM campaigns c
        LEFT JOIN campaign_regions cr ON c.id = cr.campaign_id
@@ -71,14 +71,14 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json();
-    const { title, description, status, category_id, region_id, city_id, team_leader_name } = body;
+    const { title, description, status, category_id, region_id, city_id, team_leader_name, team_leader_activist_id } = body;
 
     if (!title) {
       return Response.json({ error: 'Title is required' }, { status: 400 });
     }
 
     const newCampaigns = await sql`
-      INSERT INTO campaigns (title, description, status, category_id, region_id, city_id, team_leader_name)
+      INSERT INTO campaigns (title, description, status, category_id, region_id, city_id, team_leader_name, team_leader_activist_id)
       VALUES (
         ${title},
         ${description || ''},
@@ -86,9 +86,10 @@ export async function POST(request: NextRequest) {
         ${category_id || null},
         ${region_id || null},
         ${city_id || null},
-        ${team_leader_name || null}
+        ${team_leader_name || null},
+        ${team_leader_activist_id || null}
       )
-      RETURNING id, title, description, status, category_id, region_id, city_id, team_leader_name, created_at, updated_at
+      RETURNING id, title, description, status, category_id, region_id, city_id, team_leader_name, team_leader_activist_id, created_at, updated_at
     `;
 
     return Response.json({ success: true, campaign: newCampaigns[0] });

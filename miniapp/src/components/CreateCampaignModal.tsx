@@ -32,6 +32,7 @@ interface City {
   name: string;
   region_id: number;
 }
+interface Activist { id: number; first_name: string; last_name: string; full_name?: string; }
 
 const STATUS_OPTIONS = [
   {
@@ -58,13 +59,14 @@ export default function CreateCampaignModal({
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [status, setStatus] = useState('Претендент');
-  const [teamLeaderName, setTeamLeaderName] = useState('');
+  const [teamLeaderId, setTeamLeaderId] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
 
   // Region / city cascade — only shown when not locked by defaults
   const [regions, setRegions] = useState<Region[]>([]);
   const [cities, setCities] = useState<City[]>([]);
+  const [activists, setActivists] = useState<Activist[]>([]);
   const [selectedRegionId, setSelectedRegionId] = useState<string>(
     defaultRegionId ? String(defaultRegionId) : ''
   );
@@ -98,18 +100,35 @@ export default function CreateCampaignModal({
     setCities([]);
   }, [selectedRegionId, token, locked]);
 
+  // Load activists for selected city (leader picker)
+  useEffect(() => {
+    const cityId = defaultCityId ? String(defaultCityId) : selectedCityId;
+    if (!isOpen || !token || !cityId) { setActivists([]); return; }
+    fetch(`/api/activists?city_id=${cityId}`, { headers: { Authorization: `Bearer ${token}` } })
+      .then((r) => r.ok ? r.json() : { activists: [] })
+      .then((d) => setActivists(d.activists || d.data || []))
+      .catch(() => setActivists([]));
+  }, [isOpen, token, selectedCityId, defaultCityId]);
+
   // Keep a stable ref so native button always calls latest state
   const submitRef = useRef<() => void>(() => {});
 
   const doSubmit = async () => {
     if (!title.trim()) {
       hapticFeedback('error');
-      setError('Введите название кампании');
+      setError('Введите название ГК');
+      return;
+    }
+    if (!teamLeaderId) {
+      hapticFeedback('error');
+      setError('Выберите лидера среди активистов');
       return;
     }
 
     const regionId = defaultRegionId || (selectedRegionId ? parseInt(selectedRegionId) : undefined);
     const cityId = defaultCityId || (selectedCityId ? parseInt(selectedCityId) : undefined);
+    const leader = activists.find((a) => String(a.id) === String(teamLeaderId));
+    const teamLeaderName = leader ? (leader.full_name || `${leader.last_name || ''} ${leader.first_name || ''}`.trim()) : '';
 
     setIsSubmitting(true);
     setError('');
@@ -125,7 +144,8 @@ export default function CreateCampaignModal({
           title: title.trim(),
           description: description.trim(),
           status,
-          team_leader_name: teamLeaderName.trim() || null,
+          team_leader_name: teamLeaderName || null,
+          team_leader_activist_id: Number(teamLeaderId),
           category_id: defaultCategoryId || null,
           region_id: regionId || null,
           city_id: cityId || null,
@@ -139,7 +159,7 @@ export default function CreateCampaignModal({
         setTitle('');
         setDescription('');
         setStatus('Претендент');
-        setTeamLeaderName('');
+        setTeamLeaderId('');
         setSelectedRegionId(defaultRegionId ? String(defaultRegionId) : '');
         setSelectedCityId(defaultCityId ? String(defaultCityId) : '');
         onSuccess();
@@ -189,7 +209,7 @@ export default function CreateCampaignModal({
         <div className="bg-[#1c1c1e] rounded-3xl border border-gray-700/50 p-6">
           {/* Header */}
           <div className="flex items-center justify-between mb-5">
-            <h2 className="text-xl font-semibold text-[#d7d7d7]">Новая кампания</h2>
+            <h2 className="text-xl font-semibold text-[#d7d7d7]">Новая ГК</h2>
             <button
               onClick={onClose}
               className="w-8 h-8 flex items-center justify-center rounded-full bg-white/10 text-gray-400 hover:text-gray-200 transition-colors"
@@ -256,13 +276,13 @@ export default function CreateCampaignModal({
             {/* Title */}
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2">
-                Название <span className="text-red-400">*</span>
+                Название ГК <span className="text-red-400">*</span>
               </label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Название кампании"
+                placeholder="Название ГК"
                 className="w-full px-4 py-3 bg-white/5 border border-gray-600/50 rounded-xl text-[#d7d7d7] placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors"
                 disabled={isSubmitting}
               />
@@ -303,17 +323,24 @@ export default function CreateCampaignModal({
               </div>
             </div>
 
-            {/* ФИО тимлидера */}
+            {/* Лидер среди активистов */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">ФИО тимлидера</label>
-              <input
-                type="text"
-                value={teamLeaderName}
-                onChange={(e) => setTeamLeaderName(e.target.value)}
-                placeholder="Иванов Иван Иванович"
-                className="w-full px-4 py-3 bg-white/5 border border-gray-600/50 rounded-xl text-[#d7d7d7] placeholder-gray-500 focus:outline-none focus:border-blue-500/50 transition-colors"
+              <label className="block text-sm font-medium text-gray-300 mb-2">
+                Лидер (активист) <span className="text-red-400">*</span>
+              </label>
+              <select
+                value={teamLeaderId}
+                onChange={(e) => setTeamLeaderId(e.target.value)}
                 disabled={isSubmitting}
-              />
+                className="w-full px-4 py-3 bg-white/5 border border-gray-600/50 rounded-xl text-[#d7d7d7] focus:outline-none focus:border-blue-500/50 transition-colors"
+              >
+                <option value="" className="bg-[#2c2c2e]">Выберите активиста</option>
+                {activists.map((a) => (
+                  <option key={a.id} value={a.id} className="bg-[#2c2c2e]">
+                    {a.full_name || `${a.last_name || ''} ${a.first_name || ''}`.trim()}
+                  </option>
+                ))}
+              </select>
             </div>
 
             {error && <p className="text-sm text-red-400">{error}</p>}
