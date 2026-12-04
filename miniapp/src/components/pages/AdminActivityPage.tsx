@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -45,12 +45,12 @@ function getActionColor(action: string) {
 
 function actionLabel(action: string) {
   const map: Record<string, string> = {
-    upload: 'Р—Р°РіСЂСѓР·РєР°',
-    delete: 'РЈРґР°Р»РµРЅРёРµ',
-    edit: 'Р РµРґР°РєС‚РёСЂРѕРІР°РЅРёРµ',
-    create: 'РЎРѕР·РґР°РЅРёРµ',
-    login: 'Р’С…РѕРґ',
-    view: 'РџСЂРѕСЃРјРѕС‚СЂ',
+    upload: 'Загрузка',
+    delete: 'Удаление',
+    edit: 'Редактирование',
+    create: 'Создание',
+    login: 'Вход',
+    view: 'Просмотр',
   };
   return map[action] || action;
 }
@@ -102,12 +102,12 @@ export default function AdminActivityPage() {
     hapticFeedback('medium');
 
     const rows = logs.map((log) => ({
-      Р”Р°С‚Р°: log.created_at,
-      Р”РµР№СЃС‚РІРёРµ: log.action,
-      РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ: log.user_name || log.telegram_id || '?',
-      РўРёРї: log.entity_type,
-      ID_РћР±СЉРµРєС‚Р°: log.entity_id,
-      Р”РµС‚Р°Р»Рё: JSON.stringify(log.details || {}),
+      Дата: log.created_at,
+      Действие: log.action,
+      Пользователь: log.user_name || log.telegram_id || '?',
+      Тип: log.entity_type,
+      ID_Объекта: log.entity_id,
+      Детали: JSON.stringify(log.details || {}),
     }));
 
     const csv = Papa.unparse(rows);
@@ -150,7 +150,7 @@ export default function AdminActivityPage() {
       >
         <div className="flex items-center">
           <div className="flex-1" />
-          <h1 className="flex-1 text-xl font-semibold text-center text-[#d7d7d7]">РђРєС‚РёРІРЅРѕСЃС‚СЊ</h1>
+          <h1 className="flex-1 text-xl font-semibold text-center text-[#d7d7d7]">Активность</h1>
           <div className="flex-1 flex justify-end gap-2">
             <button
               onClick={exportCSV}
@@ -163,7 +163,7 @@ export default function AdminActivityPage() {
               onClick={() => setShowFilters(!showFilters)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs border transition-colors ${showFilters ? 'bg-blue-600/20 border-blue-500/50 text-blue-400' : 'bg-white/10 border-gray-600/40 text-gray-300'}`}
             >
-              <Filter size={14} /> Р¤РёР»СЊС‚СЂС‹
+              <Filter size={14} /> Фильтры
             </button>
           </div>
         </div>
@@ -179,14 +179,14 @@ export default function AdminActivityPage() {
           <div className="backdrop-blur-md bg-white/10 border border-gray-600/40 rounded-3xl p-4 space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-gray-400 mb-1.5">РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ</label>
+                <label className="block text-xs text-gray-400 mb-1.5">Пользователь</label>
                 <select
                   value={filterUserId}
                   onChange={(e) => setFilterUserId(e.target.value)}
                   className="w-full bg-white/5 border border-gray-600/40 rounded-xl px-3 py-2 text-sm text-[#d7d7d7] outline-none"
                 >
                   <option value="" className="bg-[#2c2c2e]">
-                    Р’СЃРµ
+                    Все
                   </option>
                   {users.map((u) => (
                     <option key={u.id} value={u.id} className="bg-[#2c2c2e]">
@@ -196,29 +196,29 @@ export default function AdminActivityPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-gray-400 mb-1.5">РўРёРї РѕР±СЉРµРєС‚Р°</label>
+                <label className="block text-xs text-gray-400 mb-1.5">Тип объекта</label>
                 <select
                   value={filterAction}
                   onChange={(e) => setFilterAction(e.target.value)}
                   className="w-full bg-white/5 border border-gray-600/40 rounded-xl px-3 py-2 text-sm text-[#d7d7d7] outline-none"
                 >
                   <option value="" className="bg-[#2c2c2e]">
-                    Р’СЃРµ
+                    Все
                   </option>
                   <option value="file" className="bg-[#2c2c2e]">
-                    Р¤Р°Р№Р»
+                    Файл
                   </option>
                   <option value="campaign" className="bg-[#2c2c2e]">
-                    РљР°РјРїР°РЅРёСЏ
+                    Кампания
                   </option>
                   <option value="category" className="bg-[#2c2c2e]">
-                    РљР°С‚РµРіРѕСЂРёСЏ
+                    Категория
                   </option>
                   <option value="region" className="bg-[#2c2c2e]">
-                    Р РµРіРёРѕРЅ
+                    Регион
                   </option>
                   <option value="city" className="bg-[#2c2c2e]">
-                    Р“РѕСЂРѕРґ
+                    Город
                   </option>
                 </select>
               </div>
@@ -228,13 +228,13 @@ export default function AdminActivityPage() {
                 onClick={applyFilters}
                 className="flex-1 py-2 rounded-xl bg-blue-600 text-white text-sm font-medium"
               >
-                РџСЂРёРјРµРЅРёС‚СЊ
+                Применить
               </button>
               <button
                 onClick={clearFilters}
                 className="flex-1 py-2 rounded-xl bg-white/5 border border-gray-600/40 text-gray-300 text-sm"
               >
-                РЎР±СЂРѕСЃРёС‚СЊ
+                Сбросить
               </button>
             </div>
           </div>
@@ -254,8 +254,8 @@ export default function AdminActivityPage() {
                 </span>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-[#d7d7d7]">
-                    {log.user_name || `РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ ${log.telegram_id || '?'}`}
-                    <span className="text-gray-500 font-normal"> В· {log.entity_type}</span>
+                    {log.user_name || `Пользователь ${log.telegram_id || '?'}`}
+                    <span className="text-gray-500 font-normal"> · {log.entity_type}</span>
                   </p>
                   {log.details && (
                     <p className="text-xs text-gray-500 mt-0.5 truncate">
@@ -273,7 +273,7 @@ export default function AdminActivityPage() {
           {logs.length === 0 && !isLoading && (
             <div className="flex flex-col items-center justify-center py-16 gap-3">
               <Activity size={40} className="text-gray-600" />
-              <p className="text-gray-400 text-sm">РђРєС‚РёРІРЅРѕСЃС‚Рё РїРѕРєР° РЅРµС‚</p>
+              <p className="text-gray-400 text-sm">Активности пока нет</p>
             </div>
           )}
         </div>
@@ -281,4 +281,3 @@ export default function AdminActivityPage() {
     </div>
   );
 }
-

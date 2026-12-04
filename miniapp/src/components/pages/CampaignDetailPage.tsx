@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -200,7 +200,7 @@ export default function CampaignDetailPage({ categoryId }: { categoryId: number 
         {showRegions && (
           <>
             <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 pl-1">
-              {isRepublican ? 'РџРѕРґРєР°С‚РµРіРѕСЂРёРё' : 'Р РµРіРёРѕРЅС‹'}
+              {isRepublican ? 'Подкатегории' : 'Регионы'}
             </p>
             {regions.map((region, index) => {
               const isEditing = editingRegionId === region.id;
@@ -283,7 +283,7 @@ export default function CampaignDetailPage({ categoryId }: { categoryId: number 
                       autoFocus
                       value={newRegionName}
                       onChange={(e) => setNewRegionName(e.target.value)}
-                      placeholder="РќР°Р·РІР°РЅРёРµ РїРѕРґРєР°С‚РµРіРѕСЂРёРё..."
+                      placeholder="Название подкатегории..."
                       className="flex-1 bg-transparent text-[#d7d7d7] outline-none text-sm placeholder-gray-500"
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') handleAddRegion();
@@ -311,7 +311,7 @@ export default function CampaignDetailPage({ categoryId }: { categoryId: number 
                     onClick={() => setAddingRegion(true)}
                     className="w-full flex items-center justify-center gap-2 py-3 bg-blue-500/10 border border-blue-500/30 rounded-2xl text-blue-400 text-sm"
                   >
-                    <Plus size={18} /> Р”РѕР±Р°РІРёС‚СЊ РїРѕРґРєР°С‚РµРіРѕСЂРёСЋ
+                    <Plus size={18} /> Добавить подкатегорию
                   </button>
                 )}
               </>
@@ -319,7 +319,7 @@ export default function CampaignDetailPage({ categoryId }: { categoryId: number 
 
             {regions.length === 0 && !addingRegion && (
               <div className="text-center py-10">
-                <p className="text-gray-400 text-sm">РќРµС‚ РґР°РЅРЅС‹С…</p>
+                <p className="text-gray-400 text-sm">Нет данных</p>
               </div>
             )}
           </>
@@ -327,11 +327,11 @@ export default function CampaignDetailPage({ categoryId }: { categoryId: number 
 
         {(isBek || isUnity) && (
           <>
-            <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 pl-1">Р¤Р°Р№Р»С‹</p>
+            <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 pl-1">Файлы</p>
             {files.length === 0 ? (
               <div className="text-center py-12">
                 <FileText className="mx-auto text-gray-600 mb-3" size={40} />
-                <p className="text-gray-400 text-sm">Р¤Р°Р№Р»РѕРІ РїРѕРєР° РЅРµС‚</p>
+                <p className="text-gray-400 text-sm">Файлов пока нет</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -378,4 +378,3 @@ export default function CampaignDetailPage({ categoryId }: { categoryId: number 
     </div>
   );
 }
-

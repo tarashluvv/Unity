@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState, useRef } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -118,8 +118,8 @@ export default function ProfilePage() {
       hapticFeedback('success');
       return;
     }
-    // Enable biometric вЂ” authenticate first to confirm
-    const result = await authenticateWithBiometric('Р’РєР»СЋС‡РёС‚СЊ Р±РёРѕРјРµС‚СЂРёС‡РµСЃРєРёР№ РІС…РѕРґ');
+    // Enable biometric — authenticate first to confirm
+    const result = await authenticateWithBiometric('Включить биометрический вход');
     if (result.success) {
       // Save biometric token to SecureStorage if provided
       if (result.token) {
@@ -166,23 +166,23 @@ export default function ProfilePage() {
   useEffect(() => {
     if (user?.birth_date) {
       const months = [
-        'СЏРЅРІР°СЂСЏ',
-        'С„РµРІСЂР°Р»СЏ',
-        'РјР°СЂС‚Р°',
-        'Р°РїСЂРµР»СЏ',
-        'РјР°СЏ',
-        'РёСЋРЅСЏ',
-        'РёСЋР»СЏ',
-        'Р°РІРіСѓСЃС‚Р°',
-        'СЃРµРЅС‚СЏР±СЂСЏ',
-        'РѕРєС‚СЏР±СЂСЏ',
-        'РЅРѕСЏР±СЂСЏ',
-        'РґРµРєР°Р±СЂСЏ',
+        'января',
+        'февраля',
+        'марта',
+        'апреля',
+        'мая',
+        'июня',
+        'июля',
+        'августа',
+        'сентября',
+        'октября',
+        'ноября',
+        'декабря',
       ];
       const d = new Date(user.birth_date);
       setFormattedBirthDate(`${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`);
     } else {
-      setFormattedBirthDate('РќРµ СѓРєР°Р·Р°РЅРѕ');
+      setFormattedBirthDate('Не указано');
     }
   }, [user]);
 
@@ -233,7 +233,7 @@ export default function ProfilePage() {
       reader.readAsDataURL(file);
     } catch (err) {
       hapticFeedback('error');
-      console.error('РћС€РёР±РєР° Р·Р°РіСЂСѓР·РєРё С„РѕС‚Рѕ:', err);
+      console.error('Ошибка загрузки фото:', err);
     } finally {
       setUploadingPhoto(false);
     }
@@ -264,18 +264,18 @@ export default function ProfilePage() {
 
   const displayName = user?.name
     ? `${user.name}${user.family_name ? ' ' + user.family_name : ''}`
-    : 'РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ';
+    : 'Пользователь';
 
   const getRoleInfo = () => {
     if (!user) return null;
     const roleMap: Record<string, { label: string; color: string }> = {
-      admin: { label: 'РђРґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ', color: 'text-red-400' },
-      regional_hr: { label: 'Р РµРіРёРѕРЅР°Р»СЊРЅС‹Р№ HR', color: 'text-purple-400' },
-      city_hr: { label: 'Р“РѕСЂРѕРґСЃРєРѕР№ HR', color: 'text-teal-400' },
-      regional_manager: { label: 'Р РµРіРёРѕРЅР°Р»СЊРЅС‹Р№ РјРµРЅРµРґР¶РµСЂ', color: 'text-blue-400' },
-      hr_manager: { label: 'HR РјРµРЅРµРґР¶РµСЂ', color: 'text-purple-400' },
-      view_only: { label: 'РўРѕР»СЊРєРѕ РїСЂРѕСЃРјРѕС‚СЂ', color: 'text-yellow-400' },
-      user: { label: 'РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ', color: 'text-blue-400' },
+      admin: { label: 'Администратор', color: 'text-red-400' },
+      regional_hr: { label: 'Региональный HR', color: 'text-purple-400' },
+      city_hr: { label: 'Городской HR', color: 'text-teal-400' },
+      regional_manager: { label: 'Региональный менеджер', color: 'text-blue-400' },
+      hr_manager: { label: 'HR менеджер', color: 'text-purple-400' },
+      view_only: { label: 'Только просмотр', color: 'text-yellow-400' },
+      user: { label: 'Пользователь', color: 'text-blue-400' },
     };
     return roleMap[user.role] || roleMap.user;
   };
@@ -296,7 +296,7 @@ export default function ProfilePage() {
       ? 'Face ID'
       : getBiometricType() === 'finger'
         ? 'Touch ID'
-        : 'Р‘РёРѕРјРµС‚СЂРёСЏ';
+        : 'Биометрия';
 
   return (
     <div className="min-h-screen bg-[#2C2C2E] pb-24">
@@ -306,7 +306,7 @@ export default function ProfilePage() {
           paddingTop: 'calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top)) + 16px)',
         }}
       >
-        <h1 className="text-xl font-semibold text-center text-[#d7d7d7]">РџСЂРѕС„РёР»СЊ</h1>
+        <h1 className="text-xl font-semibold text-center text-[#d7d7d7]">Профиль</h1>
       </div>
 
       <div
@@ -320,7 +320,7 @@ export default function ProfilePage() {
           <div className="relative">
             <div className="w-24 h-24 rounded-full bg-white/10 border-2 border-gray-600/50 overflow-hidden flex items-center justify-center">
               {profilePhoto ? (
-                <img src={profilePhoto} alt="Р¤РѕС‚Рѕ" className="w-full h-full object-cover" />
+                <img src={profilePhoto} alt="Фото" className="w-full h-full object-cover" />
               ) : (
                 <User size={40} className="text-gray-400" />
               )}
@@ -345,7 +345,7 @@ export default function ProfilePage() {
           />
           <div className="text-center">
             <p className="text-lg font-semibold text-[#d7d7d7]">{displayName}</p>
-            {uploadingPhoto && <p className="text-xs text-gray-400 mt-1">Р—Р°РіСЂСѓР·РєР° С„РѕС‚Рѕ...</p>}
+            {uploadingPhoto && <p className="text-xs text-gray-400 mt-1">Загрузка фото...</p>}
             {roleInfo && (
               <div
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full mt-2 border ${roleInfo.color}`}
@@ -360,13 +360,13 @@ export default function ProfilePage() {
         {/* User Info */}
         <div className="rounded-3xl p-5 space-y-4" style={glassStyle}>
           <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wider">
-            Р›РёС‡РЅР°СЏ РёРЅС„РѕСЂРјР°С†РёСЏ
+            Личная информация
           </h2>
           {/* Name */}
           <div className="flex items-start gap-3">
             <User size={18} className="text-gray-400 mt-0.5 flex-shrink-0" />
             <div className="flex-1">
-              <div className="text-xs text-gray-500 mb-0.5">РРјСЏ</div>
+              <div className="text-xs text-gray-500 mb-0.5">Имя</div>
               {editingName ? (
                 <div className="flex items-center gap-2">
                   <input
@@ -391,7 +391,7 @@ export default function ProfilePage() {
               ) : (
                 <div className="flex items-center gap-2">
                   <div className="text-sm font-medium text-[#d7d7d7]">
-                    {user?.name || 'РќРµ СѓРєР°Р·Р°РЅРѕ'}
+                    {user?.name || 'Не указано'}
                   </div>
                   <button
                     onClick={() => {
@@ -411,7 +411,7 @@ export default function ProfilePage() {
           <div className="flex items-start gap-3">
             <User size={18} className="text-gray-400 mt-0.5 flex-shrink-0" />
             <div className="flex-1">
-              <div className="text-xs text-gray-500 mb-0.5">Р¤Р°РјРёР»РёСЏ</div>
+              <div className="text-xs text-gray-500 mb-0.5">Фамилия</div>
               {editingFamilyName ? (
                 <div className="flex items-center gap-2">
                   <input
@@ -436,7 +436,7 @@ export default function ProfilePage() {
               ) : (
                 <div className="flex items-center gap-2">
                   <div className="text-sm font-medium text-[#d7d7d7]">
-                    {user?.family_name || 'РќРµ СѓРєР°Р·Р°РЅРѕ'}
+                    {user?.family_name || 'Не указано'}
                   </div>
                   <button
                     onClick={() => {
@@ -456,7 +456,7 @@ export default function ProfilePage() {
           <div className="flex items-start gap-3">
             <Calendar size={18} className="text-gray-400 mt-0.5 flex-shrink-0" />
             <div className="flex-1">
-              <div className="text-xs text-gray-500 mb-0.5">Р”Р°С‚Р° СЂРѕР¶РґРµРЅРёСЏ</div>
+              <div className="text-xs text-gray-500 mb-0.5">Дата рождения</div>
               {editingBirthDate ? (
                 <div className="flex items-center gap-2">
                   <input
@@ -508,14 +508,14 @@ export default function ProfilePage() {
             style={glassStyle}
           >
             <UserCog size={20} className="text-blue-400" />
-            <span className="text-sm font-medium text-[#d7d7d7]">РђРґРјРёРЅ-РїР°РЅРµР»СЊ</span>
+            <span className="text-sm font-medium text-[#d7d7d7]">Админ-панель</span>
           </button>
         )}
 
         {/* Security */}
         <div className="rounded-3xl p-5" style={glassStyle}>
           <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3">
-            Р‘РµР·РѕРїР°СЃРЅРѕСЃС‚СЊ
+            Безопасность
           </h2>
           <div className="space-y-2">
             {/* Theme toggle */}
@@ -529,10 +529,10 @@ export default function ProfilePage() {
                 ) : (
                   <Sun size={18} className="text-yellow-400" />
                 )}
-                <span className="text-sm font-medium text-[#d7d7d7]">РўРµРјР° РѕС„РѕСЂРјР»РµРЅРёСЏ</span>
+                <span className="text-sm font-medium text-[#d7d7d7]">Тема оформления</span>
               </div>
               <span className="text-xs text-gray-400">
-                {theme === 'dark' ? 'РўС‘РјРЅР°СЏ' : 'РЎРІРµС‚Р»Р°СЏ'}
+                {theme === 'dark' ? 'Тёмная' : 'Светлая'}
               </span>
             </button>
 
@@ -556,7 +556,7 @@ export default function ProfilePage() {
                 <span
                   className={`text-xs font-medium ${biometricEnabled ? 'text-green-400' : 'text-gray-500'}`}
                 >
-                  {biometricEnabled ? 'Р’РєР»СЋС‡С‘РЅ' : 'Р’С‹РєР»СЋС‡РµРЅ'}
+                  {biometricEnabled ? 'Включён' : 'Выключен'}
                 </span>
               </button>
             )}
@@ -570,7 +570,7 @@ export default function ProfilePage() {
               className="w-full flex items-center gap-3 py-3 px-4 bg-blue-600/20 border border-blue-500/30 rounded-2xl text-blue-400"
             >
               <Lock size={18} />
-              <span className="text-sm font-medium">РР·РјРµРЅРёС‚СЊ PIN-РєРѕРґ</span>
+              <span className="text-sm font-medium">Изменить PIN-код</span>
             </button>
 
             {/* Request write access */}
@@ -584,7 +584,7 @@ export default function ProfilePage() {
             >
               <Smartphone size={18} />
               <span className="text-sm font-medium">
-                {writeAccessGranted ? 'РЈРІРµРґРѕРјР»РµРЅРёСЏ СЂР°Р·СЂРµС€РµРЅС‹ вњ“' : 'Р Р°Р·СЂРµС€РёС‚СЊ СѓРІРµРґРѕРјР»РµРЅРёСЏ'}
+                {writeAccessGranted ? 'Уведомления разрешены ✓' : 'Разрешить уведомления'}
               </span>
             </button>
           </div>
@@ -599,15 +599,15 @@ export default function ProfilePage() {
           >
             <HomeIcon size={20} className="text-blue-400" />
             <div className="flex-1 text-left">
-              <span className="text-sm font-medium text-[#d7d7d7] block">Р”РѕР±Р°РІРёС‚СЊ РЅР° СЌРєСЂР°РЅ</span>
-              <span className="text-xs text-gray-400">Р‘С‹СЃС‚СЂС‹Р№ РґРѕСЃС‚СѓРї Рє РїСЂРёР»РѕР¶РµРЅРёСЋ</span>
+              <span className="text-sm font-medium text-[#d7d7d7] block">Добавить на экран</span>
+              <span className="text-xs text-gray-400">Быстрый доступ к приложению</span>
             </div>
           </button>
         )}
         {homeScreenStatus === 'added' && (
           <div className="flex items-center gap-3 py-3 px-4 bg-green-600/10 border border-green-500/20 rounded-3xl">
             <HomeIcon size={18} className="text-green-400" />
-            <span className="text-sm text-green-400">РЈР¶Рµ РЅР° РіР»Р°РІРЅРѕРј СЌРєСЂР°РЅРµ вњ“</span>
+            <span className="text-sm text-green-400">Уже на главном экране ✓</span>
           </div>
         )}
 
@@ -623,13 +623,13 @@ export default function ProfilePage() {
             <div className="space-y-1">
               {tgPlatform && (
                 <div className="flex justify-between">
-                  <span className="text-xs text-gray-500">РџР»Р°С‚С„РѕСЂРјР°</span>
+                  <span className="text-xs text-gray-500">Платформа</span>
                   <span className="text-xs text-gray-400">{tgPlatform}</span>
                 </div>
               )}
               {tgVersion && (
                 <div className="flex justify-between">
-                  <span className="text-xs text-gray-500">Р’РµСЂСЃРёСЏ API</span>
+                  <span className="text-xs text-gray-500">Версия API</span>
                   <span className="text-xs text-gray-400">{tgVersion}</span>
                 </div>
               )}
@@ -646,7 +646,7 @@ export default function ProfilePage() {
           className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-red-600/20 border border-red-500/30 rounded-2xl text-red-400"
         >
           <LogOut size={18} />
-          <span className="text-sm font-medium">Р’С‹Р№С‚Рё РёР· Р°РєРєР°СѓРЅС‚Р°</span>
+          <span className="text-sm font-medium">Выйти из аккаунта</span>
         </button>
       </div>
 
@@ -654,11 +654,10 @@ export default function ProfilePage() {
         isOpen={showPINChange}
         onClose={() => setShowPINChange(false)}
         onSubmit={handlePINChange}
-        title="РР·РјРµРЅРёС‚СЊ PIN-РєРѕРґ"
-        description="РЈСЃС‚Р°РЅРѕРІРёС‚Рµ РЅРѕРІС‹Р№ 4-Р·РЅР°С‡РЅС‹Р№ PIN"
+        title="Изменить PIN-код"
+        description="Установите новый 4-значный PIN"
         mode="setup"
       />
     </div>
   );
 }
-

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -37,15 +37,15 @@ export default function TasksPage() {
   const [tab, setTab] = useState<TabKey>(isAdmin() ? 'all' : 'mine');
   const [createTaskOpen, setCreateTaskOpen] = useState(false);
 
-  // в”Ђв”Ђ Telegram MainButton в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
+  // ── Telegram MainButton ─────────────────────────────────────────────────────
   // Re-run whenever createTaskOpen flips to false so the button is restored
   // after CreateTaskModal calls hideMainButton() on close.
   useEffect(() => {
     if (createTaskOpen) return; // modal owns the button while open
-    showMainButton('РЎРѕР·РґР°С‚СЊ Р·Р°РґР°С‡Сѓ', () => setCreateTaskOpen(true));
+    showMainButton('Создать задачу', () => setCreateTaskOpen(true));
     return () => hideMainButton();
   }, [createTaskOpen]);
-  // в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
+  // ───────────────────────────────────────────────────────────────────────────
 
   const { data: tasks = [], isLoading } = useQuery<Task[]>({
     queryKey: ['tasks'],
@@ -58,11 +58,11 @@ export default function TasksPage() {
     enabled: !!token,
   });
 
-  // Current user id from token (decoded on client via jwt parsing workaround вЂ” just use user_id check)
+  // Current user id from token (decoded on client via jwt parsing workaround — just use user_id check)
   // We detect "assigned to me" by checking assigned_to_user_id match with tasks where user_id !== task.user_id
   // Since we don't expose currentUserId on client directly, we use a heuristic:
   // "Assigned to me" = tasks that have an assigned_to_user_id set AND I didn't create them
-  // We rely on the API filtering вЂ” for regular users, any task with assigned_to_user_id where they are the assignee
+  // We rely on the API filtering — for regular users, any task with assigned_to_user_id where they are the assignee
   const assignedToMeTasks = tasks.filter(
     (t) => t.assigned_to_user_id != null && t.assigned_by_user_id != null
   );
@@ -71,7 +71,7 @@ export default function TasksPage() {
   const visibleTasks: Task[] = (() => {
     if (tab === 'all') return allTasks;
     if (tab === 'assigned') return assignedToMeTasks;
-    return allTasks; // 'mine' вЂ” show everything for the user (API already filters)
+    return allTasks; // 'mine' — show everything for the user (API already filters)
   })();
 
   const toggleMutation = useMutation({
@@ -125,11 +125,11 @@ export default function TasksPage() {
   const getPriorityLabel = (priority: string) => {
     switch (priority) {
       case 'high':
-        return 'Р’С‹СЃРѕРєРёР№';
+        return 'Высокий';
       case 'medium':
-        return 'РЎСЂРµРґРЅРёР№';
+        return 'Средний';
       case 'low':
-        return 'РќРёР·РєРёР№';
+        return 'Низкий';
       default:
         return priority;
     }
@@ -137,12 +137,12 @@ export default function TasksPage() {
 
   const tabs: { key: TabKey; label: string; count: number }[] = isAdmin()
     ? [
-        { key: 'all', label: 'Р’СЃРµ', count: allTasks.length },
-        { key: 'assigned', label: 'РќР°Р·РЅР°С‡РµРЅРЅС‹Рµ', count: assignedToMeTasks.length },
+        { key: 'all', label: 'Все', count: allTasks.length },
+        { key: 'assigned', label: 'Назначенные', count: assignedToMeTasks.length },
       ]
     : [
-        { key: 'mine', label: 'РњРѕРё Р·Р°РґР°С‡Рё', count: allTasks.length },
-        { key: 'assigned', label: 'РќР°Р·РЅР°С‡РµРЅС‹ РјРЅРµ', count: assignedToMeTasks.length },
+        { key: 'mine', label: 'Мои задачи', count: allTasks.length },
+        { key: 'assigned', label: 'Назначены мне', count: assignedToMeTasks.length },
       ];
 
   if (isLoading) {
@@ -161,7 +161,7 @@ export default function TasksPage() {
         style={{ paddingTop: 'calc(env(safe-area-inset-top) + 16px)' }}
       >
         <h1 className="text-2xl text-center font-semibold text-[#d7d7d7] tracking-tight mb-3">
-          Р—Р°РґР°С‡Рё
+          Задачи
         </h1>
 
         {/* Tabs */}
@@ -230,7 +230,7 @@ export default function TasksPage() {
                     <div className="flex items-center gap-1.5 mb-2">
                       <UserCheck size={13} className="text-blue-400 flex-shrink-0" />
                       <span className="text-xs text-blue-300">
-                        РќР°Р·РЅР°С‡РµРЅРѕ: {task.assigned_to_name} {task.assigned_to_family_name}
+                        Назначено: {task.assigned_to_name} {task.assigned_to_family_name}
                       </span>
                     </div>
                   )}
@@ -238,7 +238,7 @@ export default function TasksPage() {
                     <div className="flex items-center gap-1.5 mb-2">
                       <User size={13} className="text-purple-400 flex-shrink-0" />
                       <span className="text-xs text-purple-300">
-                        РћС‚: {task.assigned_by_name} {task.assigned_by_family_name}
+                        От: {task.assigned_by_name} {task.assigned_by_family_name}
                       </span>
                     </div>
                   )}
@@ -246,7 +246,7 @@ export default function TasksPage() {
                     <div className="flex items-center gap-1.5 mb-2">
                       <User size={13} className="text-purple-400 flex-shrink-0" />
                       <span className="text-xs text-purple-300">
-                        РќР°Р·РЅР°С‡РёР»: {task.assigned_by_name} {task.assigned_by_family_name}
+                        Назначил: {task.assigned_by_name} {task.assigned_by_family_name}
                       </span>
                     </div>
                   )}
@@ -259,12 +259,12 @@ export default function TasksPage() {
                     </span>
                     {task.status === 'in_progress' && (
                       <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border text-blue-400 bg-blue-500/10 border-blue-500/30">
-                        Р’ СЂР°Р±РѕС‚Рµ
+                        В работе
                       </span>
                     )}
                     {task.due_date && (
                       <span className="text-xs text-gray-400">
-                        РґРѕ {String(task.due_date).slice(0, 10)}
+                        до {String(task.due_date).slice(0, 10)}
                       </span>
                     )}
                   </div>
@@ -277,7 +277,7 @@ export default function TasksPage() {
         {visibleTasks.length === 0 && (
           <div className="text-center py-12">
             <CheckCircle2 className="mx-auto text-gray-600 mb-3" size={40} />
-            <p className="text-gray-500">РќРµС‚ Р·Р°РґР°С‡</p>
+            <p className="text-gray-500">Нет задач</p>
           </div>
         )}
       </div>
@@ -291,4 +291,3 @@ export default function TasksPage() {
     </div>
   );
 }
-
