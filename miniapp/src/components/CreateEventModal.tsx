@@ -119,14 +119,16 @@ export default function CreateEventModal({ onClose, onSuccess }: Props) {
   const filtered = (activists as any[]).filter((a) => !activistSearch || String(a.full_name || `${a.last_name||''} ${a.first_name||''}`).toLowerCase().includes(activistSearch.toLowerCase()));
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col" style={{ background: 'rgba(28,28,30,0.98)' }}>
-      <div className="flex items-center justify-between px-4 pb-4 border-b border-gray-700/50" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 16px)' }}>
-        <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full bg-white/10"><X size={18} className="text-gray-300" /></button>
-        <h2 className="text-lg font-semibold text-[#d7d7d7]">Новое мероприятие</h2>
-        <button onClick={handleSubmit} disabled={submitting} className="px-4 py-1.5 bg-blue-600 rounded-xl text-sm font-medium text-white disabled:opacity-50">{submitting ? '...' : 'Создать'}</button>
-      </div>
+    <>
+      <div className="fixed inset-0 bg-black/60 z-50 backdrop-blur-sm" onClick={onClose} />
+      <div className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-50 max-w-lg mx-auto max-h-[90vh] overflow-y-auto rounded-3xl">
+        <div className="bg-[#1c1c1e] border border-gray-700/50 p-6 rounded-3xl">
+          <div className="flex items-center justify-between mb-5">
+            <h2 className="text-xl font-semibold text-[#d7d7d7]">Новое мероприятие</h2>
+            <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full bg-white/10 text-gray-400"><X size={16} /></button>
+          </div>
 
-      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 16px)' }}>
+          <div className="space-y-4">
         <div>
           <label className="text-xs text-gray-400 mb-1 block">Название *</label>
           <input className="w-full bg-white/8 border border-gray-700/50 rounded-2xl px-4 py-3 text-[#d7d7d7] outline-none text-sm" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Название мероприятия" />
@@ -188,7 +190,13 @@ export default function CreateEventModal({ onClose, onSuccess }: Props) {
             </div>
           )}
         </div>
+            <div className="flex gap-3 pt-2">
+              <button type="button" onClick={onClose} className="flex-1 py-3 rounded-xl bg-white/10 text-[#d7d7d7] text-sm font-medium">Отмена</button>
+              <button type="button" onClick={handleSubmit} disabled={submitting} className="flex-1 py-3 rounded-xl bg-blue-600 text-white text-sm font-medium disabled:opacity-50">{submitting ? '...' : 'Создать'}</button>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
