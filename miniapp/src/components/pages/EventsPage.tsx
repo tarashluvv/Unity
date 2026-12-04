@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -43,10 +43,10 @@ interface Event {
 }
 
 const EVENT_TYPE_META: Record<string, { emoji: string; color: string }> = {
-  'Идеологическое': { emoji: '🧭', color: 'text-purple-400 bg-purple-500/10 border-purple-500/30' },
-  'Развлекательное': { emoji: '🎉', color: 'text-pink-400 bg-pink-500/10 border-pink-500/30' },
-  'Спортивное': { emoji: '🏅', color: 'text-green-400 bg-green-500/10 border-green-500/30' },
-  'Встреча со Спикером': { emoji: '🎤', color: 'text-blue-400 bg-blue-500/10 border-blue-500/30' },
+  'РРґРµРѕР»РѕРіРёС‡РµСЃРєРѕРµ': { emoji: 'рџ§­', color: 'text-purple-400 bg-purple-500/10 border-purple-500/30' },
+  'Р Р°Р·РІР»РµРєР°С‚РµР»СЊРЅРѕРµ': { emoji: 'рџЋ‰', color: 'text-pink-400 bg-pink-500/10 border-pink-500/30' },
+  'РЎРїРѕСЂС‚РёРІРЅРѕРµ': { emoji: 'рџЏ…', color: 'text-green-400 bg-green-500/10 border-green-500/30' },
+  'Р’СЃС‚СЂРµС‡Р° СЃРѕ РЎРїРёРєРµСЂРѕРј': { emoji: 'рџЋ¤', color: 'text-blue-400 bg-blue-500/10 border-blue-500/30' },
 };
 
 const glassStyle = {
@@ -66,7 +66,7 @@ const cardStyle = {
   borderBottom: '1px solid rgba(255,255,255,0.08)',
 };
 
-const RU_MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const RU_MONTHS = ['СЏРЅРІР°СЂСЏ','С„РµРІСЂР°Р»СЏ','РјР°СЂС‚Р°','Р°РїСЂРµР»СЏ','РјР°СЏ','РёСЋРЅСЏ','РёСЋР»СЏ','Р°РІРіСѓСЃС‚Р°','СЃРµРЅС‚СЏР±СЂСЏ','РѕРєС‚СЏР±СЂСЏ','РЅРѕСЏР±СЂСЏ','РґРµРєР°Р±СЂСЏ'];
 
 function formatEventDate(dateStr: string): string {
   // Parse without calling new Date() to avoid hydration mismatch
@@ -76,7 +76,7 @@ function formatEventDate(dateStr: string): string {
   return `${parseInt(day)} ${RU_MONTHS[parseInt(month) - 1]} ${year}${time ? ', ' + time : ''}`;
 }
 
-type TypeFilter = 'all' | 'Идеологическое' | 'Развлекательное' | 'Спортивное' | 'Встреча со Спикером';
+type TypeFilter = 'all' | 'РРґРµРѕР»РѕРіРёС‡РµСЃРєРѕРµ' | 'Р Р°Р·РІР»РµРєР°С‚РµР»СЊРЅРѕРµ' | 'РЎРїРѕСЂС‚РёРІРЅРѕРµ' | 'Р’СЃС‚СЂРµС‡Р° СЃРѕ РЎРїРёРєРµСЂРѕРј';
 
 export default function EventsPage() {
   const { token, isAdmin, user } = useAuth();
@@ -96,7 +96,7 @@ export default function EventsPage() {
   const canCreate = isAdmin() || ['hr_manager','regional_hr','city_hr','regional_manager'].includes(user?.role || '');
   useEffect(() => {
     if (!canCreate || showCreateModal) return;
-    showMainButton('Создать событие', () => setShowCreateModal(true));
+    showMainButton('РЎРѕР·РґР°С‚СЊ СЃРѕР±С‹С‚РёРµ', () => setShowCreateModal(true));
     return () => hideMainButton();
   }, [canCreate, showCreateModal]);
 
@@ -118,7 +118,7 @@ export default function EventsPage() {
 
   const handleDelete = async (id: number) => {
     hapticFeedback('medium');
-    if (!confirm('Удалить это событие?')) return;
+    if (!confirm('РЈРґР°Р»РёС‚СЊ СЌС‚Рѕ СЃРѕР±С‹С‚РёРµ?')) return;
     try {
       const res = await fetch(`/api/events/${id}`, {
         method: 'DELETE',
@@ -126,15 +126,15 @@ export default function EventsPage() {
       });
       if (res.ok) {
         hapticFeedback('success');
-        toast.success('Событие удалено');
+        toast.success('РЎРѕР±С‹С‚РёРµ СѓРґР°Р»РµРЅРѕ');
         queryClient.invalidateQueries({ queryKey: ['events'] });
         if (expandedId === id) setExpandedId(null);
       } else {
-        toast.error('Ошибка удаления');
+        toast.error('РћС€РёР±РєР° СѓРґР°Р»РµРЅРёСЏ');
         hapticFeedback('error');
       }
     } catch {
-      toast.error('Ошибка удаления');
+      toast.error('РћС€РёР±РєР° СѓРґР°Р»РµРЅРёСЏ');
       hapticFeedback('error');
     }
   };
@@ -147,7 +147,7 @@ export default function EventsPage() {
       });
 
       if (!res.ok) {
-        let message = 'Не удалось экспортировать Excel';
+        let message = 'РќРµ СѓРґР°Р»РѕСЃСЊ СЌРєСЃРїРѕСЂС‚РёСЂРѕРІР°С‚СЊ Excel';
         try {
           const data = await res.json();
           if (data?.error) message = data.error;
@@ -166,40 +166,40 @@ export default function EventsPage() {
       a.click();
       a.remove();
       window.URL.revokeObjectURL(url);
-      toast.success('Excel экспортирован');
+      toast.success('Excel СЌРєСЃРїРѕСЂС‚РёСЂРѕРІР°РЅ');
       hapticFeedback('success');
     } catch (error) {
       console.error('Event export error:', error);
-      toast.error(error instanceof Error ? error.message : 'Не удалось экспортировать Excel');
+      toast.error(error instanceof Error ? error.message : 'РќРµ СѓРґР°Р»РѕСЃСЊ СЌРєСЃРїРѕСЂС‚РёСЂРѕРІР°С‚СЊ Excel');
       hapticFeedback('error');
     }
   };
 
   const typeFilters: { key: TypeFilter; label: string }[] = [
-    { key: 'all', label: 'Все' },
-    { key: 'Идеологическое', label: 'Идеолог.' },
-    { key: 'Развлекательное', label: 'Развлек.' },
-    { key: 'Спортивное', label: 'Спорт' },
-    { key: 'Встреча со Спикером', label: 'Спикер' },
+    { key: 'all', label: 'Р’СЃРµ' },
+    { key: 'РРґРµРѕР»РѕРіРёС‡РµСЃРєРѕРµ', label: 'РРґРµРѕР»РѕРі.' },
+    { key: 'Р Р°Р·РІР»РµРєР°С‚РµР»СЊРЅРѕРµ', label: 'Р Р°Р·РІР»РµРє.' },
+    { key: 'РЎРїРѕСЂС‚РёРІРЅРѕРµ', label: 'РЎРїРѕСЂС‚' },
+    { key: 'Р’СЃС‚СЂРµС‡Р° СЃРѕ РЎРїРёРєРµСЂРѕРј', label: 'РЎРїРёРєРµСЂ' },
   ];
 
   const headerOffset = 'calc(env(safe-area-inset-top) + 172px)';
 
   const emptyLabel =
     debouncedSearch || typeFilter !== 'all'
-      ? 'Ничего не найдено'
-      : 'Нет событий. Нажмите «Создать событие».';
+      ? 'РќРёС‡РµРіРѕ РЅРµ РЅР°Р№РґРµРЅРѕ'
+      : 'РќРµС‚ СЃРѕР±С‹С‚РёР№. РќР°Р¶РјРёС‚Рµ В«РЎРѕР·РґР°С‚СЊ СЃРѕР±С‹С‚РёРµВ».';
 
   return (
     <div className="min-h-screen bg-[#2C2C2E] pb-20">
       {/* Fixed Header */}
       <div
-        className="fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-700/50 px-4 pb-2"
+        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-700/50 px-4 pb-2"
         style={{ paddingTop: 'calc(env(safe-area-inset-top) + 16px)' }}
       >
         <div className="flex items-center justify-between mb-3">
           <h1 className="text-2xl font-semibold text-[#d7d7d7] tracking-tight flex-1 text-center">
-            События
+            РЎРѕР±С‹С‚РёСЏ
           </h1>
           {canCreate && (
             <button
@@ -221,7 +221,7 @@ export default function EventsPage() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Поиск событий..."
+            placeholder="РџРѕРёСЃРє СЃРѕР±С‹С‚РёР№..."
             className="flex-1 bg-transparent text-white placeholder-white/40 outline-none text-sm"
           />
         </div>
@@ -264,7 +264,7 @@ export default function EventsPage() {
         ) : (
           events.map((event) => {
             const typeMeta = EVENT_TYPE_META[event.event_type] || {
-              emoji: '📋',
+              emoji: 'рџ“‹',
               color: 'text-gray-400 bg-gray-500/10 border-gray-500/30',
             };
             const isExpanded = expandedId === event.id;
@@ -316,7 +316,7 @@ export default function EventsPage() {
                     {event.created_by_name && (
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs text-gray-500">
-                          Создал: {event.created_by_name} {event.created_by_family_name || ''}
+                          РЎРѕР·РґР°Р»: {event.created_by_name} {event.created_by_family_name || ''}
                         </span>
                       </div>
                     )}
@@ -331,7 +331,7 @@ export default function EventsPage() {
                       }}
                       className="w-full flex items-center justify-between py-2 border-t border-gray-700/30 mb-2"
                     >
-                      <span className="text-xs text-gray-400">Описание</span>
+                      <span className="text-xs text-gray-400">РћРїРёСЃР°РЅРёРµ</span>
                       <ChevronRight
                         size={14}
                         className={`text-gray-500 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
@@ -360,7 +360,7 @@ export default function EventsPage() {
                           className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-medium text-red-400 bg-red-500/10 border border-red-500/20"
                         >
                           <Trash2 size={14} />
-                          Удалить
+                          РЈРґР°Р»РёС‚СЊ
                         </button>
                       )}
                     </div>
@@ -392,3 +392,4 @@ export default function EventsPage() {
     </div>
   );
 }
+

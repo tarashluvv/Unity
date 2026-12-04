@@ -133,3 +133,7 @@
 
 
 
+
+/* desktop app: hide mobile page headers (top nav used instead) */
+[data-desktop-app='1'] .desktop-hide-header { display: none !important; }
+

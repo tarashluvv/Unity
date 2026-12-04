@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -62,7 +62,7 @@ export default function CampaignFilesPage({
   const [uploadFileOpen, setUploadFileOpen] = useState(false);
   const [versionModal, setVersionModal] = useState<string | null>(null);
 
-  // ── Bulk selection state ────────────────────────────────────────────────────
+  // в”Ђв”Ђ Bulk selection state в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
   const [bulkMode, setBulkMode] = useState(false);
   const [selectedFiles, setSelectedFiles] = useState<Set<number>>(new Set());
 
@@ -86,17 +86,17 @@ export default function CampaignFilesPage({
 
   const canUpload = isAdmin();
 
-  // ── Single source of truth for native MainButton + SecondaryButton ──────────
+  // в”Ђв”Ђ Single source of truth for native MainButton + SecondaryButton в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
   useEffect(() => {
     if (uploadFileOpen) return; // UploadFileModal owns the button while open
     if (bulkMode) {
       const count = selectedFiles.size;
-      showMainButton(count > 0 ? `Скачать (${count})` : 'Скачать', () => bulkDownloadRef.current());
-      showSecondaryButton('Отмена', exitBulkMode);
+      showMainButton(count > 0 ? `РЎРєР°С‡Р°С‚СЊ (${count})` : 'РЎРєР°С‡Р°С‚СЊ', () => bulkDownloadRef.current());
+      showSecondaryButton('РћС‚РјРµРЅР°', exitBulkMode);
     } else {
       hideSecondaryButton();
       if (canUpload) {
-        showMainButton('Загрузить файл', () => uploadRef.current());
+        showMainButton('Р—Р°РіСЂСѓР·РёС‚СЊ С„Р°Р№Р»', () => uploadRef.current());
       } else {
         hideMainButton();
       }
@@ -141,7 +141,7 @@ export default function CampaignFilesPage({
         const accepted = await tgDownloadFile(file.file_url, file.file_name).catch(() => false);
         if (accepted) {
           hapticFeedback('success');
-          toast.success('Файл скачан');
+          toast.success('Р¤Р°Р№Р» СЃРєР°С‡Р°РЅ');
           setDownloading(null);
           return;
         }
@@ -156,7 +156,7 @@ export default function CampaignFilesPage({
             body: JSON.stringify({ chatId, fileId: file.telegram_file_id, fileName: file.file_name }),
           });
           hapticFeedback('success');
-          toast.success('Файл отправлен в Telegram');
+          toast.success('Р¤Р°Р№Р» РѕС‚РїСЂР°РІР»РµРЅ РІ Telegram');
           setDownloading(null);
           return;
         }
@@ -213,7 +213,7 @@ export default function CampaignFilesPage({
       }
     }
     hapticFeedback('success');
-    toast.success(`Отправлено файлов: ${sent}`);
+    toast.success(`РћС‚РїСЂР°РІР»РµРЅРѕ С„Р°Р№Р»РѕРІ: ${sent}`);
     exitBulkMode();
   };
 
@@ -226,11 +226,11 @@ export default function CampaignFilesPage({
     if (selectedFiles.size === 0) return;
     if (!isAdmin()) {
       hapticFeedback('warning');
-      toast.error('🔒 Нет права удалять файлы');
+      toast.error('рџ”’ РќРµС‚ РїСЂР°РІР° СѓРґР°Р»СЏС‚СЊ С„Р°Р№Р»С‹');
       return;
     }
     const confirmed = await showConfirm(
-      `Удалить ${selectedFiles.size} файл(ов)? Действие нельзя отменить.`
+      `РЈРґР°Р»РёС‚СЊ ${selectedFiles.size} С„Р°Р№Р»(РѕРІ)? Р”РµР№СЃС‚РІРёРµ РЅРµР»СЊР·СЏ РѕС‚РјРµРЅРёС‚СЊ.`
     );
     if (!confirmed) return;
     hapticSelection();
@@ -248,7 +248,7 @@ export default function CampaignFilesPage({
       }
     }
     hapticFeedback(deleted > 0 ? 'success' : 'error');
-    toast.success(`Удалено файлов: ${deleted}`);
+    toast.success(`РЈРґР°Р»РµРЅРѕ С„Р°Р№Р»РѕРІ: ${deleted}`);
     queryClient.invalidateQueries({ queryKey: ['campaign-files', campaignId] });
     exitBulkMode();
   };
@@ -256,10 +256,10 @@ export default function CampaignFilesPage({
   const handleDelete = async (fileId: number) => {
     if (!isAdmin()) {
       hapticFeedback('warning');
-      toast.error('🔒 Нет права удалять файлы');
+      toast.error('рџ”’ РќРµС‚ РїСЂР°РІР° СѓРґР°Р»СЏС‚СЊ С„Р°Р№Р»С‹');
       return;
     }
-    const confirmed = await showConfirm('Удалить этот файл? Действие нельзя отменить.');
+    const confirmed = await showConfirm('РЈРґР°Р»РёС‚СЊ СЌС‚РѕС‚ С„Р°Р№Р»? Р”РµР№СЃС‚РІРёРµ РЅРµР»СЊР·СЏ РѕС‚РјРµРЅРёС‚СЊ.');
     if (!confirmed) return;
     hapticSelection();
     try {
@@ -270,16 +270,16 @@ export default function CampaignFilesPage({
       const data = await res.json();
       if (data.success) {
         hapticFeedback('success');
-        toast.success('Файл удалён');
+        toast.success('Р¤Р°Р№Р» СѓРґР°Р»С‘РЅ');
         queryClient.invalidateQueries({ queryKey: ['campaign-files', campaignId] });
       } else {
         hapticFeedback('error');
-        toast.error(data.error || 'Не удалось удалить');
+        toast.error(data.error || 'РќРµ СѓРґР°Р»РѕСЃСЊ СѓРґР°Р»РёС‚СЊ');
       }
     } catch (e) {
       hapticFeedback('error');
       console.error(e);
-      toast.error('Ошибка удаления');
+      toast.error('РћС€РёР±РєР° СѓРґР°Р»РµРЅРёСЏ');
     }
   };
 
@@ -311,7 +311,7 @@ export default function CampaignFilesPage({
   return (
     <div className="min-h-screen bg-[#2C2C2E] pb-24">
       <div
-        className="fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-700/50 px-4 pb-4"
+        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-700/50 px-4 pb-4"
         style={{
           paddingTop: 'calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top)) + 16px)',
         }}
@@ -336,7 +336,7 @@ export default function CampaignFilesPage({
           <div className="space-y-3">
             {/* Section header with bulk toggle */}
             <div className="flex items-center justify-between pl-1 pr-1">
-              <p className="text-xs text-gray-500 uppercase tracking-widest">Файлы</p>
+              <p className="text-xs text-gray-500 uppercase tracking-widest">Р¤Р°Р№Р»С‹</p>
               <BulkFileActions
                 bulkMode={bulkMode}
                 selectedFiles={selectedFiles}
@@ -373,20 +373,20 @@ export default function CampaignFilesPage({
                   <p className="text-xs text-gray-400 mt-2 ml-[62px]">{file.description}</p>
                 )}
                 <p className="text-xs text-gray-500 mt-1 ml-[62px]">
-                  Версия {file.version} · {file.created_at.slice(0, 10)}
+                  Р’РµСЂСЃРёСЏ {file.version} В· {file.created_at.slice(0, 10)}
                 </p>
                 <div className="mt-1 ml-[62px]">
                   {file.user_id === user?.id ? (
                     <span className="text-xs text-green-400 flex items-center gap-1">
-                      <User size={11} /> Загружено вами
+                      <User size={11} /> Р—Р°РіСЂСѓР¶РµРЅРѕ РІР°РјРё
                     </span>
                   ) : (
                     <span className="text-xs text-gray-500">
-                      {file.uploader_name ? `Автор: ${file.uploader_name}` : ''}
+                      {file.uploader_name ? `РђРІС‚РѕСЂ: ${file.uploader_name}` : ''}
                     </span>
                   )}
                 </div>
-                {/* Per-file actions — hidden in bulk mode */}
+                {/* Per-file actions вЂ” hidden in bulk mode */}
                 {!bulkMode && (
                   <div className="flex flex-wrap gap-2 mt-3 ml-[62px]">
                     <ShareToTelegram
@@ -411,7 +411,7 @@ export default function CampaignFilesPage({
                         className="px-3 py-1.5 bg-white/10 border border-gray-600/40 rounded-xl text-blue-400 text-xs font-medium flex items-center gap-1.5"
                       >
                         <ExternalLink size={14} />
-                        Открыть
+                        РћС‚РєСЂС‹С‚СЊ
                       </a>
                     )}
                     {file.telegram_file_id && (
@@ -421,19 +421,19 @@ export default function CampaignFilesPage({
                         className="px-3 py-1.5 bg-white/10 border border-gray-600/40 rounded-xl text-gray-300 text-xs font-medium flex items-center gap-1.5 disabled:opacity-50"
                       >
                         <Download size={14} />
-                        Скачать
+                        РЎРєР°С‡Р°С‚СЊ
                       </button>
                     )}
                     <button
                       disabled={!isAdmin()}
                       onClick={() => handleDelete(file.id)}
-                      title={!hasPermission('can_delete') ? '🔒 Нет права удалять' : 'Удалить файл'}
+                      title={!hasPermission('can_delete') ? 'рџ”’ РќРµС‚ РїСЂР°РІР° СѓРґР°Р»СЏС‚СЊ' : 'РЈРґР°Р»РёС‚СЊ С„Р°Р№Р»'}
                       className={`px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 ${
                         isAdmin() ? 'bg-red-500/20 border border-red-500/30 text-red-400 hover:bg-red-500/30' : 'bg-gray-600/20 border border-gray-600/30 text-gray-600 cursor-not-allowed'
                       }`}
                     >
                       <Trash2 size={14} />
-                      Удалить
+                      РЈРґР°Р»РёС‚СЊ
                     </button>
                   </div>
                 )}
@@ -445,7 +445,7 @@ export default function CampaignFilesPage({
         {oldFiles.length > 0 && (
           <div className="space-y-2">
             <p className="text-xs text-gray-500 uppercase tracking-widest pl-1 flex items-center gap-1">
-              <Clock size={12} /> История версий
+              <Clock size={12} /> РСЃС‚РѕСЂРёСЏ РІРµСЂСЃРёР№
             </p>
             {oldFiles.map((file) => (
               <div
@@ -461,7 +461,7 @@ export default function CampaignFilesPage({
                 />
                 <div className="flex flex-col gap-1">
                   <p className="text-xs text-gray-600">
-                    Версия {file.version} · {file.created_at.slice(0, 10)}
+                    Р’РµСЂСЃРёСЏ {file.version} В· {file.created_at.slice(0, 10)}
                   </p>
                   <div className="flex gap-1.5 mt-1 flex-wrap">
                     <button
@@ -492,7 +492,7 @@ export default function CampaignFilesPage({
                       onClick={() => setVersionModal(file.file_name)}
                       className="px-2 py-1 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[10px] font-medium"
                     >
-                      Версии
+                      Р’РµСЂСЃРёРё
                     </button>
                   </div>
                 </div>
@@ -504,8 +504,8 @@ export default function CampaignFilesPage({
         {files.length === 0 && (
           <div className="text-center py-16">
             <FileText className="mx-auto text-gray-600 mb-3" size={40} />
-            <p className="text-gray-400">Файлов пока нет</p>
-            <p className="text-gray-500 text-xs mt-1">Загрузите файл через кнопку «+»</p>
+            <p className="text-gray-400">Р¤Р°Р№Р»РѕРІ РїРѕРєР° РЅРµС‚</p>
+            <p className="text-gray-500 text-xs mt-1">Р—Р°РіСЂСѓР·РёС‚Рµ С„Р°Р№Р» С‡РµСЂРµР· РєРЅРѕРїРєСѓ В«+В»</p>
           </div>
         )}
       </div>
@@ -519,7 +519,7 @@ export default function CampaignFilesPage({
           <div className="fixed inset-x-6 top-1/2 -translate-y-1/2 z-50 max-w-sm mx-auto">
             <div className="bg-[#1c1c1e] rounded-3xl border border-gray-700/50 p-6 flex flex-col items-center gap-4">
               <div className="flex items-center justify-between w-full">
-                <h2 className="text-base font-semibold text-[#d7d7d7]">QR-код файла</h2>
+                <h2 className="text-base font-semibold text-[#d7d7d7]">QR-РєРѕРґ С„Р°Р№Р»Р°</h2>
                 <button
                   onClick={() => setQrModal(null)}
                   className="w-8 h-8 flex items-center justify-center rounded-full bg-white/10 text-gray-400"
@@ -555,3 +555,4 @@ export default function CampaignFilesPage({
     </div>
   );
 }
+

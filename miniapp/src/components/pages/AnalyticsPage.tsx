@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -60,11 +60,11 @@ export default function AnalyticsPage() {
     hapticFeedback('medium');
 
     const rows = [
-      'Отчёт аналитики',
-      `Всего файлов,${analytics.overallStats.total_files}`,
-      `Общий размер,${formatBytes(analytics.overallStats.total_size)}`,
-      `Средний размер,${formatBytes(analytics.overallStats.avg_size)}`,
-      `Пользователей,${analytics.overallStats.total_users}`,
+      'РћС‚С‡С‘С‚ Р°РЅР°Р»РёС‚РёРєРё',
+      `Р’СЃРµРіРѕ С„Р°Р№Р»РѕРІ,${analytics.overallStats.total_files}`,
+      `РћР±С‰РёР№ СЂР°Р·РјРµСЂ,${formatBytes(analytics.overallStats.total_size)}`,
+      `РЎСЂРµРґРЅРёР№ СЂР°Р·РјРµСЂ,${formatBytes(analytics.overallStats.avg_size)}`,
+      `РџРѕР»СЊР·РѕРІР°С‚РµР»РµР№,${analytics.overallStats.total_users}`,
     ];
 
     const csvContent = rows.join('\n');
@@ -111,7 +111,7 @@ export default function AnalyticsPage() {
   if (!analytics) {
     return (
       <div className="min-h-screen bg-[#2C2C2E] flex items-center justify-center pb-20">
-        <p className="text-gray-400">Не удалось загрузить аналитику</p>
+        <p className="text-gray-400">РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ Р°РЅР°Р»РёС‚РёРєСѓ</p>
       </div>
     );
   }
@@ -121,14 +121,14 @@ export default function AnalyticsPage() {
   return (
     <div className="min-h-screen bg-[#2C2C2E] pb-24">
       <div
-        className="fixed top-0 left-0 w-full z-50 bg-[#2C2C2E]/80 backdrop-blur-md border-b border-gray-700/50 px-4 pb-4"
+        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#2C2C2E]/80 backdrop-blur-md border-b border-gray-700/50 px-4 pb-4"
         style={{
           paddingTop: 'calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top)) + 16px)',
         }}
       >
         <div className="flex items-center">
           <div className="flex-1" />
-          <h1 className="flex-1 text-xl font-semibold text-center text-[#d7d7d7]">Аналитика</h1>
+          <h1 className="flex-1 text-xl font-semibold text-center text-[#d7d7d7]">РђРЅР°Р»РёС‚РёРєР°</h1>
           <div className="flex-1 flex justify-end">
             <button
               onClick={exportToCSV}
@@ -149,25 +149,25 @@ export default function AnalyticsPage() {
         <div className="grid grid-cols-2 gap-3">
           {[
             {
-              label: 'Всего файлов',
+              label: 'Р’СЃРµРіРѕ С„Р°Р№Р»РѕРІ',
               value: stats.total_files,
               icon: FolderOpen,
               color: 'text-blue-400',
             },
             {
-              label: 'Общий размер',
+              label: 'РћР±С‰РёР№ СЂР°Р·РјРµСЂ',
               value: formatBytes(stats.total_size),
               icon: HardDrive,
               color: 'text-purple-400',
             },
             {
-              label: 'Пользователей',
+              label: 'РџРѕР»СЊР·РѕРІР°С‚РµР»РµР№',
               value: stats.total_users,
               icon: Users,
               color: 'text-pink-400',
             },
             {
-              label: 'Средний размер',
+              label: 'РЎСЂРµРґРЅРёР№ СЂР°Р·РјРµСЂ',
               value: formatBytes(stats.avg_size),
               icon: TrendingUp,
               color: 'text-green-400',
@@ -182,7 +182,7 @@ export default function AnalyticsPage() {
         </div>
 
         <div className="rounded-3xl p-4" style={glassStyle}>
-          <h2 className="text-sm font-semibold text-[#d7d7d7] mb-3">Загрузки по месяцам</h2>
+          <h2 className="text-sm font-semibold text-[#d7d7d7] mb-3">Р—Р°РіСЂСѓР·РєРё РїРѕ РјРµСЃСЏС†Р°Рј</h2>
           <ResponsiveContainer width="100%" height={180}>
             <LineChart data={[...analytics.uploadsPerMonth].reverse()}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
@@ -195,27 +195,27 @@ export default function AnalyticsPage() {
                 stroke="#3b82f6"
                 strokeWidth={2}
                 dot={false}
-                name="Загрузки"
+                name="Р—Р°РіСЂСѓР·РєРё"
               />
             </LineChart>
           </ResponsiveContainer>
         </div>
 
         <div className="rounded-3xl p-4" style={glassStyle}>
-          <h2 className="text-sm font-semibold text-[#d7d7d7] mb-3">Лучшие загрузчики</h2>
+          <h2 className="text-sm font-semibold text-[#d7d7d7] mb-3">Р›СѓС‡С€РёРµ Р·Р°РіСЂСѓР·С‡РёРєРё</h2>
           <ResponsiveContainer width="100%" height={180}>
             <BarChart data={analytics.topContributors.slice(0, 5)}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
               <XAxis dataKey="user_name" tick={{ fill: '#9ca3af', fontSize: 9 }} />
               <YAxis tick={{ fill: '#9ca3af', fontSize: 9 }} />
               <Tooltip {...tooltipStyle} />
-              <Bar dataKey="upload_count" fill="#8b5cf6" name="Загрузки" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="upload_count" fill="#8b5cf6" name="Р—Р°РіСЂСѓР·РєРё" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         <div className="rounded-3xl p-4" style={glassStyle}>
-          <h2 className="text-sm font-semibold text-[#d7d7d7] mb-3">По категориям</h2>
+          <h2 className="text-sm font-semibold text-[#d7d7d7] mb-3">РџРѕ РєР°С‚РµРіРѕСЂРёСЏРј</h2>
           <ResponsiveContainer width="100%" height={180}>
             <PieChart>
               <Pie
@@ -235,27 +235,27 @@ export default function AnalyticsPage() {
         </div>
 
         <div className="rounded-3xl p-4" style={glassStyle}>
-          <h2 className="text-sm font-semibold text-[#d7d7d7] mb-3">Активные регионы</h2>
+          <h2 className="text-sm font-semibold text-[#d7d7d7] mb-3">РђРєС‚РёРІРЅС‹Рµ СЂРµРіРёРѕРЅС‹</h2>
           <ResponsiveContainer width="100%" height={180}>
             <BarChart data={analytics.activeRegions.slice(0, 5)}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
               <XAxis dataKey="region_name" tick={{ fill: '#9ca3af', fontSize: 9 }} />
               <YAxis tick={{ fill: '#9ca3af', fontSize: 9 }} />
               <Tooltip {...tooltipStyle} />
-              <Bar dataKey="file_count" fill="#ec4899" name="Файлы" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="file_count" fill="#ec4899" name="Р¤Р°Р№Р»С‹" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         <div className="rounded-3xl p-4 mb-6" style={glassStyle}>
-          <h2 className="text-sm font-semibold text-[#d7d7d7] mb-3">Типы файлов</h2>
+          <h2 className="text-sm font-semibold text-[#d7d7d7] mb-3">РўРёРїС‹ С„Р°Р№Р»РѕРІ</h2>
           <div className="space-y-2">
             {analytics.fileTypeBreakdown.map((item: any, index: number) => (
               <div
                 key={index}
                 className="flex items-center justify-between py-2 border-b border-gray-700/30 last:border-0"
               >
-                <span className="text-sm text-gray-300">{item.file_type || 'Неизвестно'}</span>
+                <span className="text-sm text-gray-300">{item.file_type || 'РќРµРёР·РІРµСЃС‚РЅРѕ'}</span>
                 <span className="text-sm font-semibold text-[#d7d7d7]">{item.count}</span>
               </div>
             ))}
@@ -265,3 +265,4 @@ export default function AnalyticsPage() {
     </div>
   );
 }
+

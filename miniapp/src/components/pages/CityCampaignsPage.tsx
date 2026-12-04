@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -32,8 +32,8 @@ interface City {
 }
 
 const statusColors: Record<string, string> = {
-  Претендент: 'bg-orange-500/20 border-orange-500/30 text-orange-400',
-  Тимлидер: 'bg-green-500/20 border-green-500/30 text-green-400',
+  РџСЂРµС‚РµРЅРґРµРЅС‚: 'bg-orange-500/20 border-orange-500/30 text-orange-400',
+  РўРёРјР»РёРґРµСЂ: 'bg-green-500/20 border-green-500/30 text-green-400',
 };
 
 export default function CityCampaignsPage({
@@ -117,16 +117,16 @@ export default function CityCampaignsPage({
         queryClient.invalidateQueries({ queryKey: ['city-campaigns', cityId] });
         setEditingId(null);
       } else {
-        toast.error(d.error || 'Ошибка обновления');
+        toast.error(d.error || 'РћС€РёР±РєР° РѕР±РЅРѕРІР»РµРЅРёСЏ');
       }
     } catch (err) {
       console.error(err);
-      toast.error('Ошибка сети');
+      toast.error('РћС€РёР±РєР° СЃРµС‚Рё');
     }
   };
 
   const handleDeleteCampaign = async (id: number, title: string) => {
-    const confirmed = await showConfirm(`Удалить кампанию «${title}»? Действие необратимо.`);
+    const confirmed = await showConfirm(`РЈРґР°Р»РёС‚СЊ РєР°РјРїР°РЅРёСЋ В«${title}В»? Р”РµР№СЃС‚РІРёРµ РЅРµРѕР±СЂР°С‚РёРјРѕ.`);
     if (!confirmed) return;
     try {
       const res = await fetch(`/api/campaigns/${id}`, {
@@ -136,13 +136,13 @@ export default function CityCampaignsPage({
       const d = await res.json();
       if (d.success) {
         queryClient.invalidateQueries({ queryKey: ['city-campaigns', cityId] });
-        toast.success('Кампания удалена');
+        toast.success('РљР°РјРїР°РЅРёСЏ СѓРґР°Р»РµРЅР°');
       } else {
-        toast.error(d.error || 'Не удалось удалить');
+        toast.error(d.error || 'РќРµ СѓРґР°Р»РѕСЃСЊ СѓРґР°Р»РёС‚СЊ');
       }
     } catch (err) {
       console.error(err);
-      toast.error('Ошибка удаления');
+      toast.error('РћС€РёР±РєР° СѓРґР°Р»РµРЅРёСЏ');
     }
   };
 
@@ -157,14 +157,14 @@ export default function CityCampaignsPage({
   return (
     <div className="min-h-screen bg-[#2C2C2E] pb-24">
       <div
-        className="fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-700/50 px-4 pb-3"
+        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-700/50 px-4 pb-3"
         style={{
           paddingTop: 'calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top)) + 16px)',
         }}
       >
         <button onClick={goBack} className="w-full text-center">
           <p className="text-xs text-gray-400">
-            {category?.name} · {region?.name}
+            {category?.name} В· {region?.name}
           </p>
           <h1 className="text-xl font-semibold text-[#d7d7d7]">{city?.name || '...'}</h1>
         </button>
@@ -177,7 +177,7 @@ export default function CityCampaignsPage({
         }}
       >
         <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 pl-1">
-          ГК · Гражданские кампании
+          Р“Рљ В· Р“СЂР°Р¶РґР°РЅСЃРєРёРµ РєР°РјРїР°РЅРёРё
         </p>
 
         {campaigns.map((campaign) => {
@@ -276,7 +276,7 @@ export default function CityCampaignsPage({
 
         {campaigns.length === 0 && (
           <div className="text-center py-10">
-            <p className="text-gray-400 text-sm">Нет гражданских кампаний</p>
+            <p className="text-gray-400 text-sm">РќРµС‚ РіСЂР°Р¶РґР°РЅСЃРєРёС… РєР°РјРїР°РЅРёР№</p>
           </div>
         )}
 
@@ -285,7 +285,7 @@ export default function CityCampaignsPage({
             onClick={() => setShowCreate(true)}
             className="w-full flex items-center justify-center gap-2 py-3 bg-blue-500/10 border border-blue-500/30 rounded-2xl text-blue-400 text-sm"
           >
-            <Plus size={18} /> Добавить ГК
+            <Plus size={18} /> Р”РѕР±Р°РІРёС‚СЊ Р“Рљ
           </button>
         )}
       </div>
@@ -302,3 +302,4 @@ export default function CityCampaignsPage({
     </div>
   );
 }
+

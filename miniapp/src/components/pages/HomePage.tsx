@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -142,15 +142,15 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#2C2C2E] pb-20">
       {/* Header */}
       <div
-        className="fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-200 px-4 py-4"
+        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-200 px-4 py-4"
         style={{ paddingTop: "calc(env(safe-area-inset-top) + 16px)" }}
       >
         <h1 className="text-2xl text-center font-semibold text-[#d7d7d7] tracking-tight">
-          Главная
+          Р“Р»Р°РІРЅР°СЏ
         </h1>
         {user && (
           <p className="text-sm text-center text-[#d7d7d7] mt-1">
-            Добро пожаловать, {user.name}
+            Р”РѕР±СЂРѕ РїРѕР¶Р°Р»РѕРІР°С‚СЊ, {user.name}
           </p>
         )}
 
@@ -164,7 +164,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Поиск файлов..."
+              placeholder="РџРѕРёСЃРє С„Р°Р№Р»РѕРІ..."
               className="flex-1 bg-transparent text-white placeholder-white/50 outline-none text-sm"
             />
           </div>
@@ -226,17 +226,17 @@ export default function HomePage() {
             <MapPin size={20} className="text-purple-400 flex-shrink-0" />
             <div>
               <p className="text-sm font-semibold text-purple-300">
-                Ваш регион: {regionData.name}
+                Р’Р°С€ СЂРµРіРёРѕРЅ: {regionData.name}
               </p>
               <p className="text-xs text-purple-400/70">
-                Вы видите только файлы своего региона
+                Р’С‹ РІРёРґРёС‚Рµ С‚РѕР»СЊРєРѕ С„Р°Р№Р»С‹ СЃРІРѕРµРіРѕ СЂРµРіРёРѕРЅР°
               </p>
             </div>
           </div>
         )}
 
         <h2 className="text-lg font-semibold text-[#d7d7d7] mb-4">
-          Быстрый доступ
+          Р‘С‹СЃС‚СЂС‹Р№ РґРѕСЃС‚СѓРї
         </h2>
         <div className="grid grid-cols-2 gap-3">
           <button
@@ -249,7 +249,7 @@ export default function HomePage() {
           >
             <FolderOpen size={24} className="text-green-400" />
             <span className="text-xs text-[#d7d7d7] text-center">
-              Файлы
+              Р¤Р°Р№Р»С‹
             </span>
           </button>
 
@@ -265,7 +265,7 @@ export default function HomePage() {
             >
               <Users size={24} className="text-purple-400" />
               <span className="text-xs text-[#d7d7d7] text-center">
-                Активисты
+                РђРєС‚РёРІРёСЃС‚С‹
               </span>
             </button>
           )}
@@ -282,7 +282,7 @@ export default function HomePage() {
             >
               <CalendarDays size={24} className="text-orange-400" />
               <span className="text-xs text-[#d7d7d7] text-center">
-                Мероприятия
+                РњРµСЂРѕРїСЂРёСЏС‚РёСЏ
               </span>
             </button>
           )}
@@ -298,7 +298,7 @@ export default function HomePage() {
               style={glassStyle}
             >
               <Shield size={24} className="text-red-400" />
-              <span className="text-xs text-[#d7d7d7] text-center">Админ</span>
+              <span className="text-xs text-[#d7d7d7] text-center">РђРґРјРёРЅ</span>
             </button>
           )}
 
@@ -313,7 +313,7 @@ export default function HomePage() {
             >
               <HomeIcon size={24} className="text-blue-400" />
               <span className="text-xs text-[#d7d7d7] text-center">
-                На экран
+                РќР° СЌРєСЂР°РЅ
               </span>
             </button>
           )}
@@ -323,7 +323,7 @@ export default function HomePage() {
       {/* Quick Stats */}
       <div className="px-4 py-6">
         <h2 className="text-lg font-semibold text-[#d7d7d7] mb-4">
-          Статистика
+          РЎС‚Р°С‚РёСЃС‚РёРєР°
         </h2>
         {isLoadingStats ? (
           <div className="flex justify-center py-8">
@@ -332,10 +332,10 @@ export default function HomePage() {
         ) : (
           <div className="grid grid-cols-2 gap-4">
             {[
-              { label: "Активных задач", value: statsData?.activeTasks ?? 0 },
-              { label: "Кампании", value: statsData?.campaigns ?? 0 },
-              { label: "Выполнено", value: statsData?.completedTasks ?? 0 },
-              { label: "Срочные", value: statsData?.urgentTasks ?? 0 },
+              { label: "РђРєС‚РёРІРЅС‹С… Р·Р°РґР°С‡", value: statsData?.activeTasks ?? 0 },
+              { label: "РљР°РјРїР°РЅРёРё", value: statsData?.campaigns ?? 0 },
+              { label: "Р’С‹РїРѕР»РЅРµРЅРѕ", value: statsData?.completedTasks ?? 0 },
+              { label: "РЎСЂРѕС‡РЅС‹Рµ", value: statsData?.urgentTasks ?? 0 },
             ].map((stat) => (
               <div
                 key={stat.label}

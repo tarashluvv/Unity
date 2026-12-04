@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -24,10 +24,10 @@ const categoryIcons: Record<string, any> = {
 };
 
 const typeOptions = [
-  { value: 'campaigns', label: 'Кампании' },
-  { value: 'campus', label: 'Кампусы' },
-  { value: 'bek', label: 'БЭК' },
-  { value: 'republican_teams', label: 'Республиканские команды' },
+  { value: 'campaigns', label: 'РљР°РјРїР°РЅРёРё' },
+  { value: 'campus', label: 'РљР°РјРїСѓСЃС‹' },
+  { value: 'bek', label: 'Р‘Р­Рљ' },
+  { value: 'republican_teams', label: 'Р РµСЃРїСѓР±Р»РёРєР°РЅСЃРєРёРµ РєРѕРјР°РЅРґС‹' },
   { value: 'unity', label: 'Unity' },
 ];
 
@@ -73,16 +73,16 @@ export default function CampaignsPage() {
       const d = await res.json();
       if (d.success) {
         queryClient.invalidateQueries({ queryKey: ['categories'] });
-        toast.success('Категория создана');
+        toast.success('РљР°С‚РµРіРѕСЂРёСЏ СЃРѕР·РґР°РЅР°');
         setShowCreateModal(false);
         setNewName('');
         setNewType('campaigns');
       } else {
-        toast.error(d.error || 'Не удалось создать');
+        toast.error(d.error || 'РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕР·РґР°С‚СЊ');
       }
     } catch (e) {
       console.error(e);
-      toast.error('Ошибка создания');
+      toast.error('РћС€РёР±РєР° СЃРѕР·РґР°РЅРёСЏ');
     } finally {
       setCreating(false);
     }
@@ -107,14 +107,14 @@ export default function CampaignsPage() {
       const d = await res.json();
       if (d.success) {
         queryClient.invalidateQueries({ queryKey: ['categories'] });
-        toast.success('Категория обновлена');
+        toast.success('РљР°С‚РµРіРѕСЂРёСЏ РѕР±РЅРѕРІР»РµРЅР°');
         setEditingCategory(null);
       } else {
-        toast.error(d.error || 'Не удалось обновить');
+        toast.error(d.error || 'РќРµ СѓРґР°Р»РѕСЃСЊ РѕР±РЅРѕРІРёС‚СЊ');
       }
     } catch (e) {
       console.error(e);
-      toast.error('Ошибка обновления');
+      toast.error('РћС€РёР±РєР° РѕР±РЅРѕРІР»РµРЅРёСЏ');
     } finally {
       setSaving(false);
     }
@@ -124,7 +124,7 @@ export default function CampaignsPage() {
     e.stopPropagation();
     // FIX: use Telegram-native confirm dialog instead of browser confirm()
     const confirmed = await showConfirm(
-      `Удалить категорию «${cat.name}»? Это действие необратимо.`
+      `РЈРґР°Р»РёС‚СЊ РєР°С‚РµРіРѕСЂРёСЋ В«${cat.name}В»? Р­С‚Рѕ РґРµР№СЃС‚РІРёРµ РЅРµРѕР±СЂР°С‚РёРјРѕ.`
     );
     if (!confirmed) return;
     try {
@@ -135,13 +135,13 @@ export default function CampaignsPage() {
       const d = await res.json();
       if (d.success) {
         queryClient.invalidateQueries({ queryKey: ['categories'] });
-        toast.success('Категория удалена');
+        toast.success('РљР°С‚РµРіРѕСЂРёСЏ СѓРґР°Р»РµРЅР°');
       } else {
-        toast.error(d.error || 'Не удалось удалить');
+        toast.error(d.error || 'РќРµ СѓРґР°Р»РѕСЃСЊ СѓРґР°Р»РёС‚СЊ');
       }
     } catch (e) {
       console.error(e);
-      toast.error('Ошибка удаления');
+      toast.error('РћС€РёР±РєР° СѓРґР°Р»РµРЅРёСЏ');
     }
   };
 
@@ -166,7 +166,7 @@ export default function CampaignsPage() {
     <div className="min-h-screen bg-[#2C2C2E] pb-20">
       {/* Header */}
       <div
-        className="fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-400/50 px-4 flex items-end pb-4"
+        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-400/50 px-4 flex items-end pb-4"
         style={{
           paddingTop: 'calc(env(safe-area-inset-top) + 16px)',
           minHeight: 'calc(env(safe-area-inset-top) + 64px)',
@@ -174,7 +174,7 @@ export default function CampaignsPage() {
       >
         <div className="flex-1" />
         <h1 className="flex-1 text-2xl text-center font-semibold text-[#d7d7d7] tracking-tight">
-          Категории
+          РљР°С‚РµРіРѕСЂРёРё
         </h1>
         <div className="flex-1 flex justify-end">
           {isAdmin() && (
@@ -236,20 +236,20 @@ export default function CampaignsPage() {
         {categories.length === 0 && (
           <div className="text-center py-12">
             <Folder className="mx-auto text-gray-600 mb-3" size={40} />
-            <p className="text-gray-400">Нет категорий</p>
+            <p className="text-gray-400">РќРµС‚ РєР°С‚РµРіРѕСЂРёР№</p>
             {isAdmin() && (
               <button
                 onClick={() => setShowCreateModal(true)}
                 className="mt-4 px-4 py-2 bg-blue-600/20 border border-blue-500/30 rounded-2xl text-blue-400 text-sm"
               >
-                Создать первую категорию
+                РЎРѕР·РґР°С‚СЊ РїРµСЂРІСѓСЋ РєР°С‚РµРіРѕСЂРёСЋ
               </button>
             )}
           </div>
         )}
       </div>
 
-      {/* ── Create modal ── */}
+      {/* в”Ђв”Ђ Create modal в”Ђв”Ђ */}
       {showCreateModal && (
         <>
           <div
@@ -260,7 +260,7 @@ export default function CampaignsPage() {
             <div className="bg-[#1c1c1e] rounded-3xl border border-gray-700/50 p-6 space-y-5">
               {/* Modal header */}
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-[#d7d7d7]">Новая категория</h2>
+                <h2 className="text-lg font-semibold text-[#d7d7d7]">РќРѕРІР°СЏ РєР°С‚РµРіРѕСЂРёСЏ</h2>
                 <button
                   onClick={() => setShowCreateModal(false)}
                   className="w-8 h-8 flex items-center justify-center rounded-full bg-white/10 text-gray-400"
@@ -271,7 +271,7 @@ export default function CampaignsPage() {
 
               {/* Name */}
               <div>
-                <label className="block text-xs text-gray-400 mb-1.5">Название</label>
+                <label className="block text-xs text-gray-400 mb-1.5">РќР°Р·РІР°РЅРёРµ</label>
                 <input
                   autoFocus
                   value={newName}
@@ -279,14 +279,14 @@ export default function CampaignsPage() {
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') handleCreate();
                   }}
-                  placeholder="Название категории..."
+                  placeholder="РќР°Р·РІР°РЅРёРµ РєР°С‚РµРіРѕСЂРёРё..."
                   className="w-full bg-white/5 border border-gray-600/40 rounded-xl px-4 py-3 text-sm text-[#d7d7d7] placeholder-gray-500 outline-none focus:border-blue-500/60"
                 />
               </div>
 
               {/* Type */}
               <div>
-                <label className="block text-xs text-gray-400 mb-2">Тип категории</label>
+                <label className="block text-xs text-gray-400 mb-2">РўРёРї РєР°С‚РµРіРѕСЂРёРё</label>
                 <div className="grid grid-cols-2 gap-2">
                   {typeOptions.map((opt) => {
                     const Icon = categoryIcons[opt.value] || Folder;
@@ -318,13 +318,13 @@ export default function CampaignsPage() {
                   disabled={!newName.trim() || creating}
                   className="flex-1 py-3 rounded-xl bg-blue-600 text-white text-sm font-medium disabled:opacity-50"
                 >
-                  {creating ? 'Создание...' : 'Создать'}
+                  {creating ? 'РЎРѕР·РґР°РЅРёРµ...' : 'РЎРѕР·РґР°С‚СЊ'}
                 </button>
                 <button
                   onClick={() => setShowCreateModal(false)}
                   className="flex-1 py-3 rounded-xl bg-white/5 border border-gray-600/40 text-gray-300 text-sm"
                 >
-                  Отмена
+                  РћС‚РјРµРЅР°
                 </button>
               </div>
             </div>
@@ -332,7 +332,7 @@ export default function CampaignsPage() {
         </>
       )}
 
-      {/* ── Edit modal ── */}
+      {/* в”Ђв”Ђ Edit modal в”Ђв”Ђ */}
       {editingCategory && (
         <>
           <div
@@ -342,7 +342,7 @@ export default function CampaignsPage() {
           <div className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-50 max-w-sm mx-auto">
             <div className="bg-[#1c1c1e] rounded-3xl border border-gray-700/50 p-6 space-y-5">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-[#d7d7d7]">Редактировать</h2>
+                <h2 className="text-lg font-semibold text-[#d7d7d7]">Р РµРґР°РєС‚РёСЂРѕРІР°С‚СЊ</h2>
                 <button
                   onClick={() => setEditingCategory(null)}
                   className="w-8 h-8 flex items-center justify-center rounded-full bg-white/10 text-gray-400"
@@ -352,7 +352,7 @@ export default function CampaignsPage() {
               </div>
 
               <div>
-                <label className="block text-xs text-gray-400 mb-1.5">Название</label>
+                <label className="block text-xs text-gray-400 mb-1.5">РќР°Р·РІР°РЅРёРµ</label>
                 <input
                   autoFocus
                   value={editName}
@@ -365,7 +365,7 @@ export default function CampaignsPage() {
               </div>
 
               <div>
-                <label className="block text-xs text-gray-400 mb-2">Тип категории</label>
+                <label className="block text-xs text-gray-400 mb-2">РўРёРї РєР°С‚РµРіРѕСЂРёРё</label>
                 <div className="grid grid-cols-2 gap-2">
                   {typeOptions.map((opt) => {
                     const Icon = categoryIcons[opt.value] || Folder;
@@ -396,13 +396,13 @@ export default function CampaignsPage() {
                   disabled={!editName.trim() || saving}
                   className="flex-1 py-3 rounded-xl bg-blue-600 text-white text-sm font-medium disabled:opacity-50"
                 >
-                  {saving ? 'Сохранение...' : 'Сохранить'}
+                  {saving ? 'РЎРѕС…СЂР°РЅРµРЅРёРµ...' : 'РЎРѕС…СЂР°РЅРёС‚СЊ'}
                 </button>
                 <button
                   onClick={() => setEditingCategory(null)}
                   className="flex-1 py-3 rounded-xl bg-white/5 border border-gray-600/40 text-gray-300 text-sm"
                 >
-                  Отмена
+                  РћС‚РјРµРЅР°
                 </button>
               </div>
             </div>
@@ -412,3 +412,4 @@ export default function CampaignsPage() {
     </div>
   );
 }
+

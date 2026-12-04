@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -17,12 +17,12 @@ import {
 
 function roleLabel(role: string) {
   const map: Record<string, string> = {
-    admin: 'Администратор',
-    regional_manager: 'Региональный',
-    view_only: 'Только чтение',
-    user: 'Пользователь',
+    admin: 'РђРґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ',
+    regional_manager: 'Р РµРіРёРѕРЅР°Р»СЊРЅС‹Р№',
+    view_only: 'РўРѕР»СЊРєРѕ С‡С‚РµРЅРёРµ',
+    user: 'РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ',
   };
-  return map[role] || role || 'Пользователь';
+  return map[role] || role || 'РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ';
 }
 
 function roleColor(role: string) {
@@ -58,7 +58,7 @@ export default function AdminUsersPage() {
   const [selectedUsers, setSelectedUsers] = useState<Set<number>>(new Set());
   const [bulkRegion, setBulkRegion] = useState('');
 
-  // ── Telegram MainButton / SecondaryButton for the edit modal ──
+  // в”Ђв”Ђ Telegram MainButton / SecondaryButton for the edit modal в”Ђв”Ђ
   useEffect(() => {
     if (!editingUser) {
       hideMainButton();
@@ -66,11 +66,11 @@ export default function AdminUsersPage() {
       return;
     }
 
-    showMainButton('💾 Сохранить', () => {
+    showMainButton('рџ’ѕ РЎРѕС…СЂР°РЅРёС‚СЊ', () => {
       saveUserRole();
     });
 
-    showSecondaryButton('Отмена', () => {
+    showSecondaryButton('РћС‚РјРµРЅР°', () => {
       hapticSelection();
       setEditingUser(null);
     });
@@ -124,8 +124,8 @@ export default function AdminUsersPage() {
       body: JSON.stringify({ request_id, action }),
     });
     const d = await res.json();
-    if (res.ok) { toast.success(action === 'approve' ? 'Вход одобрен' : 'Запрос отклонён'); queryClient.invalidateQueries({ queryKey: ['login-requests'] }); }
-    else toast.error(d.error || 'Ошибка');
+    if (res.ok) { toast.success(action === 'approve' ? 'Р’С…РѕРґ РѕРґРѕР±СЂРµРЅ' : 'Р—Р°РїСЂРѕСЃ РѕС‚РєР»РѕРЅС‘РЅ'); queryClient.invalidateQueries({ queryKey: ['login-requests'] }); }
+    else toast.error(d.error || 'РћС€РёР±РєР°');
   };
 
   const filteredUsers = users.filter((u) => {
@@ -161,7 +161,7 @@ export default function AdminUsersPage() {
     if (!bulkRegion || selectedUsers.size === 0) return;
 
     const confirmed = await showConfirm(
-      `Назначить регион для ${selectedUsers.size} пользователей?`
+      `РќР°Р·РЅР°С‡РёС‚СЊ СЂРµРіРёРѕРЅ РґР»СЏ ${selectedUsers.size} РїРѕР»СЊР·РѕРІР°С‚РµР»РµР№?`
     );
     if (!confirmed) return;
 
@@ -181,11 +181,11 @@ export default function AdminUsersPage() {
       const count = selectedUsers.size;
       setSelectedUsers(new Set());
       setBulkRegion('');
-      toast.success(`Обновлено ${count} пользователей`);
+      toast.success(`РћР±РЅРѕРІР»РµРЅРѕ ${count} РїРѕР»СЊР·РѕРІР°С‚РµР»РµР№`);
     } catch (err) {
       hapticFeedback('error');
       console.error(err);
-      toast.error('Ошибка при обновлении');
+      toast.error('РћС€РёР±РєР° РїСЂРё РѕР±РЅРѕРІР»РµРЅРёРё');
     }
   };
 
@@ -214,14 +214,14 @@ export default function AdminUsersPage() {
         hapticFeedback('success');
         queryClient.invalidateQueries({ queryKey: ['admin-users'] });
         setEditingUser(null);
-        toast.success('Пользователь обновлён');
+        toast.success('РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ РѕР±РЅРѕРІР»С‘РЅ');
       } else {
         hapticFeedback('error');
-        toast.error(d.error || 'Не удалось обновить пользователя');
+        toast.error(d.error || 'РќРµ СѓРґР°Р»РѕСЃСЊ РѕР±РЅРѕРІРёС‚СЊ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ');
       }
     } catch (err) {
       hapticFeedback('error');
-      toast.error('Не удалось обновить пользователя');
+      toast.error('РќРµ СѓРґР°Р»РѕСЃСЊ РѕР±РЅРѕРІРёС‚СЊ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ');
       console.error(err);
     }
   };
@@ -240,12 +240,12 @@ export default function AdminUsersPage() {
   return (
     <div className="min-h-screen bg-[#2C2C2E] pb-24">
       <div
-        className="fixed top-0 left-0 w-full z-50 bg-[#2C2C2E]/80 backdrop-blur-md border-b border-gray-700/50 px-4 pb-4"
+        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#2C2C2E]/80 backdrop-blur-md border-b border-gray-700/50 px-4 pb-4"
         style={{
           paddingTop: 'calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top)) + 16px)',
         }}
       >
-        <h1 className="text-xl font-semibold text-center text-[#d7d7d7]">Пользователи</h1>
+        <h1 className="text-xl font-semibold text-center text-[#d7d7d7]">РџРѕР»СЊР·РѕРІР°С‚РµР»Рё</h1>
       </div>
 
       <div
@@ -257,9 +257,9 @@ export default function AdminUsersPage() {
         {/* Stats cards */}
         <div className="grid grid-cols-3 gap-3">
           {[
-            { label: 'Всего', value: users.length, icon: UserCog, color: 'text-blue-400' },
-            { label: 'Админов', value: adminCount, icon: Shield, color: 'text-red-400' },
-            { label: 'Менеджеров', value: managerCount, icon: UserCog, color: 'text-purple-400' },
+            { label: 'Р’СЃРµРіРѕ', value: users.length, icon: UserCog, color: 'text-blue-400' },
+            { label: 'РђРґРјРёРЅРѕРІ', value: adminCount, icon: Shield, color: 'text-red-400' },
+            { label: 'РњРµРЅРµРґР¶РµСЂРѕРІ', value: managerCount, icon: UserCog, color: 'text-purple-400' },
           ].map(({ label, value, icon: Icon, color }) => (
             <div
               key={label}
@@ -274,9 +274,9 @@ export default function AdminUsersPage() {
 
         {/* Login requests */}
         <div className="backdrop-blur-md bg-white/10 border border-gray-600/40 rounded-3xl p-4 space-y-3">
-          <h2 className="text-sm font-semibold text-[#d7d7d7]">Запросы на вход</h2>
+          <h2 className="text-sm font-semibold text-[#d7d7d7]">Р—Р°РїСЂРѕСЃС‹ РЅР° РІС…РѕРґ</h2>
           {loginRequests.filter((r:any)=>r.status==='pending').length === 0 ? (
-            <p className="text-xs text-gray-500">Нет ожидающих запросов</p>
+            <p className="text-xs text-gray-500">РќРµС‚ РѕР¶РёРґР°СЋС‰РёС… Р·Р°РїСЂРѕСЃРѕРІ</p>
           ) : loginRequests.filter((r:any)=>r.status==='pending').map((r:any) => (
             <div key={r.id} className="flex items-center justify-between gap-2 bg-white/5 rounded-xl p-3">
               <div className="min-w-0">
@@ -284,8 +284,8 @@ export default function AdminUsersPage() {
                 <div className="text-xs text-gray-500">{new Date(r.requested_at).toLocaleString('ru-RU')} ? {r.client_type || 'web'}</div>
               </div>
               <div className="flex gap-2 flex-shrink-0">
-                <button onClick={() => resolveLogin(r.id,'approve')} className="px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs">Одобрить</button>
-                <button onClick={() => resolveLogin(r.id,'reject')} className="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs">Отклонить</button>
+                <button onClick={() => resolveLogin(r.id,'approve')} className="px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs">РћРґРѕР±СЂРёС‚СЊ</button>
+                <button onClick={() => resolveLogin(r.id,'reject')} className="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs">РћС‚РєР»РѕРЅРёС‚СЊ</button>
               </div>
             </div>
           ))}
@@ -298,7 +298,7 @@ export default function AdminUsersPage() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Поиск по имени или Telegram ID..."
+            placeholder="РџРѕРёСЃРє РїРѕ РёРјРµРЅРё РёР»Рё Telegram ID..."
             className="flex-1 bg-transparent text-[#d7d7d7] placeholder-gray-500 text-sm outline-none"
           />
           {searchQuery && (
@@ -320,7 +320,7 @@ export default function AdminUsersPage() {
                   : 'bg-white/5 border-gray-600/40 text-gray-400'
               }`}
             >
-              {role === 'all' ? 'Все' : roleLabel(role)}
+              {role === 'all' ? 'Р’СЃРµ' : roleLabel(role)}
             </button>
           ))}
         </div>
@@ -337,8 +337,8 @@ export default function AdminUsersPage() {
             </button>
             <span className="text-xs text-gray-500">
               {selectedUsers.size > 0
-                ? `Выбрано: ${selectedUsers.size}`
-                : `Показано: ${filteredUsers.length}`}
+                ? `Р’С‹Р±СЂР°РЅРѕ: ${selectedUsers.size}`
+                : `РџРѕРєР°Р·Р°РЅРѕ: ${filteredUsers.length}`}
             </span>
           </div>
         )}
@@ -387,13 +387,13 @@ export default function AdminUsersPage() {
                 </div>
                 <div className="flex gap-1.5 mt-1.5">
                   {user.permissions?.can_upload && (
-                    <span className="text-xs text-green-400">Загрузка</span>
+                    <span className="text-xs text-green-400">Р—Р°РіСЂСѓР·РєР°</span>
                   )}
                   {user.permissions?.can_edit && (
-                    <span className="text-xs text-blue-400">· Ред.</span>
+                    <span className="text-xs text-blue-400">В· Р РµРґ.</span>
                   )}
                   {user.permissions?.can_delete && (
-                    <span className="text-xs text-red-400">· Удаление</span>
+                    <span className="text-xs text-red-400">В· РЈРґР°Р»РµРЅРёРµ</span>
                   )}
                 </div>
               </div>
@@ -407,7 +407,7 @@ export default function AdminUsersPage() {
           ))}
 
           {filteredUsers.length === 0 && (
-            <div className="text-center py-10 text-gray-500 text-sm">Пользователи не найдены</div>
+            <div className="text-center py-10 text-gray-500 text-sm">РџРѕР»СЊР·РѕРІР°С‚РµР»Рё РЅРµ РЅР°Р№РґРµРЅС‹</div>
           )}
         </div>
       </div>
@@ -417,7 +417,7 @@ export default function AdminUsersPage() {
         <div className="fixed bottom-20 inset-x-4 z-40">
           <div className="bg-[#1c1c1e] border border-gray-700/50 rounded-3xl p-4 shadow-2xl space-y-3">
             <p className="text-sm font-medium text-[#d7d7d7]">
-              Выбрано: {selectedUsers.size} пользователей
+              Р’С‹Р±СЂР°РЅРѕ: {selectedUsers.size} РїРѕР»СЊР·РѕРІР°С‚РµР»РµР№
             </p>
             <div className="flex gap-2">
               <select
@@ -426,7 +426,7 @@ export default function AdminUsersPage() {
                 className="flex-1 bg-white/5 border border-gray-600/40 rounded-xl px-3 py-2 text-sm text-[#d7d7d7] outline-none"
               >
                 <option value="" className="bg-[#2c2c2e]">
-                  Назначить регион...
+                  РќР°Р·РЅР°С‡РёС‚СЊ СЂРµРіРёРѕРЅ...
                 </option>
                 {regions.map((r) => (
                   <option key={r.id} value={r.id} className="bg-[#2c2c2e]">
@@ -439,14 +439,14 @@ export default function AdminUsersPage() {
                 disabled={!bulkRegion}
                 className="px-4 py-2 rounded-xl bg-blue-600 text-white text-sm font-medium disabled:opacity-50"
               >
-                Применить
+                РџСЂРёРјРµРЅРёС‚СЊ
               </button>
             </div>
             <button
               onClick={() => setSelectedUsers(new Set())}
               className="w-full py-2 rounded-xl bg-white/5 border border-gray-600/40 text-gray-300 text-sm"
             >
-              Снять выделение
+              РЎРЅСЏС‚СЊ РІС‹РґРµР»РµРЅРёРµ
             </button>
           </div>
         </div>
@@ -462,7 +462,7 @@ export default function AdminUsersPage() {
           <div className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-50 max-w-lg mx-auto">
             <div className="bg-[#1c1c1e] rounded-3xl border border-gray-700/50 p-6 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-[#d7d7d7]">Редактировать</h2>
+                <h2 className="text-lg font-semibold text-[#d7d7d7]">Р РµРґР°РєС‚РёСЂРѕРІР°С‚СЊ</h2>
                 <button
                   onClick={() => setEditingUser(null)}
                   className="w-8 h-8 flex items-center justify-center rounded-full bg-white/10 text-gray-400"
@@ -474,36 +474,36 @@ export default function AdminUsersPage() {
                 {editingUser.name || `ID ${editingUser.telegram_id}`}
               </p>
               <div>
-                <label className="block text-xs text-gray-400 mb-1.5">Роль</label>
+                <label className="block text-xs text-gray-400 mb-1.5">Р РѕР»СЊ</label>
                 <select
                   value={selectedRole}
                   onChange={(e) => setSelectedRole(e.target.value)}
                   className="w-full bg-white/5 border border-gray-600/40 rounded-xl px-3 py-2 text-sm text-[#d7d7d7] outline-none"
                 >
                   <option value="user" className="bg-[#2c2c2e]">
-                    Пользователь
+                    РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ
                   </option>
                   <option value="regional_manager" className="bg-[#2c2c2e]">
-                    Региональный
+                    Р РµРіРёРѕРЅР°Р»СЊРЅС‹Р№
                   </option>
                   <option value="admin" className="bg-[#2c2c2e]">
-                    Администратор
+                    РђРґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ
                   </option>
                   <option value="view_only" className="bg-[#2c2c2e]">
-                    Только чтение
+                    РўРѕР»СЊРєРѕ С‡С‚РµРЅРёРµ
                   </option>
                 </select>
               </div>
               {selectedRole === 'regional_manager' && (
                 <div>
-                  <label className="block text-xs text-gray-400 mb-1.5">Регион</label>
+                  <label className="block text-xs text-gray-400 mb-1.5">Р РµРіРёРѕРЅ</label>
                   <select
                     value={selectedRegion}
                     onChange={(e) => setSelectedRegion(e.target.value)}
                     className="w-full bg-white/5 border border-gray-600/40 rounded-xl px-3 py-2 text-sm text-[#d7d7d7] outline-none"
                   >
                     <option value="" className="bg-[#2c2c2e]">
-                      Выберите регион
+                      Р’С‹Р±РµСЂРёС‚Рµ СЂРµРіРёРѕРЅ
                     </option>
                     {regions.map((r) => (
                       <option key={r.id} value={r.id} className="bg-[#2c2c2e]">
@@ -514,12 +514,12 @@ export default function AdminUsersPage() {
                 </div>
               )}
               <div>
-                <label className="block text-xs text-gray-400 mb-2">Права доступа</label>
+                <label className="block text-xs text-gray-400 mb-2">РџСЂР°РІР° РґРѕСЃС‚СѓРїР°</label>
                 <div className="space-y-2">
                   {[
-                    { key: 'can_upload', label: 'Загрузка файлов' },
-                    { key: 'can_edit', label: 'Редактирование' },
-                    { key: 'can_delete', label: 'Удаление' },
+                    { key: 'can_upload', label: 'Р—Р°РіСЂСѓР·РєР° С„Р°Р№Р»РѕРІ' },
+                    { key: 'can_edit', label: 'Р РµРґР°РєС‚РёСЂРѕРІР°РЅРёРµ' },
+                    { key: 'can_delete', label: 'РЈРґР°Р»РµРЅРёРµ' },
                   ].map(({ key, label }) => (
                     <label key={key} className="flex items-center gap-2 cursor-pointer">
                       <input
@@ -540,13 +540,13 @@ export default function AdminUsersPage() {
                   onClick={saveUserRole}
                   className="flex-1 py-3 rounded-xl bg-blue-600 text-white text-sm font-medium"
                 >
-                  Сохранить
+                  РЎРѕС…СЂР°РЅРёС‚СЊ
                 </button>
                 <button
                   onClick={() => setEditingUser(null)}
                   className="flex-1 py-3 rounded-xl bg-white/5 border border-gray-600/40 text-gray-300 text-sm"
                 >
-                  Отмена
+                  РћС‚РјРµРЅР°
                 </button>
               </div>
             </div>
@@ -556,3 +556,4 @@ export default function AdminUsersPage() {
     </div>
   );
 }
+

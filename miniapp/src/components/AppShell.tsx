@@ -56,6 +56,26 @@ export default function AppShell() {
   }, [mounted]);
 
   useEffect(() => {
+    if (!mounted) return;
+    const desktop = isDesktopApp();
+    document.documentElement.dataset.desktopApp = desktop ? '1' : '0';
+    if (desktop) {
+      // reduce top offsets left for hidden fixed headers
+      const t = setTimeout(() => {
+        document.querySelectorAll<HTMLElement>('[style*="safe-area-inset-top"]').forEach((el) => {
+          if (el.classList.contains('desktop-hide-header')) return;
+          const s = el.getAttribute('style') || '';
+          if (s.includes('paddingTop') || s.includes('padding-top') || s.includes('marginTop') || s.includes('margin-top')) {
+            el.style.paddingTop = '16px';
+            el.style.marginTop = '0px';
+          }
+        });
+      }, 50);
+      return () => clearTimeout(t);
+    }
+  }, [mounted, current.page]);
+
+  useEffect(() => {
     if (isLoading || !mounted) return;
     if (current.page === 'auth') return;
 
