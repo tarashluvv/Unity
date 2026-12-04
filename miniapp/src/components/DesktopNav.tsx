@@ -1,12 +1,11 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Home, FolderOpen, CheckSquare, User, Plus } from 'lucide-react';
+import { Home, FolderOpen, CheckSquare, User, Plus, ListTodo, CalendarDays, Upload, ScanLine, X } from 'lucide-react';
 import { useNavigation, type PageState } from '@/contexts/NavigationContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQueryClient } from '@tanstack/react-query';
 import { ExpandableTabs, type TabItem } from '@/components/ui/expandable-tabs';
-import QuickActionsSheet from '@/components/QuickActionsSheet';
 import CreateTaskModal from '@/components/CreateTaskModal';
 import CreateEventModal from '@/components/CreateEventModal';
 import UploadFileModal from '@/components/UploadFileModal';
@@ -20,9 +19,9 @@ const adminPages = new Set<PageState['page']>(['admin-users', 'admin-activity'])
 
 export default function DesktopNav() {
   const { current, navigate } = useNavigation();
-  const { token, isAdmin } = useAuth();
+  const { token, isAdmin, hasPermission } = useAuth();
   const queryClient = useQueryClient();
-  const [sheetOpen, setSheetOpen] = useState(false);
+  const [actionsOpen, setActionsOpen] = useState(false);
   const [createTaskOpen, setCreateTaskOpen] = useState(false);
   const [createEventOpen, setCreateEventOpen] = useState(false);
   const [uploadFileOpen, setUploadFileOpen] = useState(false);
@@ -33,8 +32,6 @@ export default function DesktopNav() {
     { title: 'Файлы', icon: FolderOpen },
     { title: 'Задачи', icon: CheckSquare },
     { title: 'Профиль', icon: User },
-    { type: 'separator' },
-    { title: 'Действия', icon: Plus },
   ]), []);
 
   const activeIndex = useMemo(() => {
@@ -48,11 +45,11 @@ export default function DesktopNav() {
   const onChange = (index: number | null) => {
     if (index === null) return;
     hapticSelection();
+    setActionsOpen(false);
     if (index === 0) navigate({ page: 'home' });
     else if (index === 1) navigate({ page: 'campaigns' });
     else if (index === 2) navigate({ page: 'tasks' });
     else if (index === 3) navigate({ page: 'profile' });
-    else if (index === 5) setSheetOpen(true);
   };
 
   const handleQRScan = async (data: string) => {
@@ -112,13 +109,42 @@ export default function DesktopNav() {
 
   const refresh = () => queryClient.invalidateQueries();
 
+  const actions = [
+    { key: 'task', label: 'Задача', icon: ListTodo, show: true, onClick: () => setCreateTaskOpen(true) },
+    { key: 'event', label: 'Событие', icon: CalendarDays, show: true, onClick: () => setCreateEventOpen(true) },
+    { key: 'upload', label: 'Загрузить', icon: Upload, show: hasPermission('can_upload'), onClick: () => setUploadFileOpen(true) },
+    { key: 'scan', label: 'Сканер', icon: ScanLine, show: true, onClick: () => setScanQROpen(true) },
+  ].filter(a => a.show);
+
   return (
     <>
       <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50">
-        <ExpandableTabs tabs={tabs} activeIndex={activeIndex} onChange={onChange} />
+        <div className="flex items-center gap-2 rounded-2xl border border-gray-700/60 bg-[#1c1c1e] p-1 shadow-sm">
+          <ExpandableTabs tabs={tabs} activeIndex={activeIndex} onChange={onChange} className="border-0 bg-transparent shadow-none p-0" />
+          <div className="mx-1 h-[24px] w-[1.2px] bg-gray-700" aria-hidden="true" />
+          <div className={`flex items-center gap-1 overflow-hidden transition-all duration-300 ease-out ${actionsOpen ? 'max-w-[520px] opacity-100' : 'max-w-10 opacity-100'}`}>
+            <button
+              onClick={() => { hapticSelection(); setActionsOpen(v => !v); }}
+              className={`flex items-center rounded-xl px-2 py-2 text-sm font-medium transition-all duration-300 ${actionsOpen ? 'bg-white/10 text-white gap-2 px-3' : 'text-gray-400 hover:bg-white/5 hover:text-gray-200'}`}
+              title="Действия"
+            >
+              {actionsOpen ? <X size={20} /> : <Plus size={20} />}
+              <span className={`overflow-hidden whitespace-nowrap transition-all duration-300 ${actionsOpen ? 'max-w-24 opacity-100' : 'max-w-0 opacity-0'}`}>Закрыть</span>
+            </button>
+            {actionsOpen && actions.map(({ key, label, icon: Icon, onClick }) => (
+              <button
+                key={key}
+                onClick={() => { hapticFeedback('medium'); onClick(); setActionsOpen(false); }}
+                className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors whitespace-nowrap"
+              >
+                <Icon size={18} />
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <QuickActionsSheet isOpen={sheetOpen} onClose={() => setSheetOpen(false)} onCreateTask={() => setCreateTaskOpen(true)} onCreateEvent={() => setCreateEventOpen(true)} onUploadFile={() => setUploadFileOpen(true)} onScanQR={() => setScanQROpen(true)} />
       <CreateTaskModal isOpen={createTaskOpen} onClose={() => setCreateTaskOpen(false)} onSuccess={refresh} token={token} />
       {createEventOpen && <CreateEventModal onClose={() => setCreateEventOpen(false)} onSuccess={() => { setCreateEventOpen(false); refresh(); }} />}
       <UploadFileModal isOpen={uploadFileOpen} onClose={() => setUploadFileOpen(false)} onSuccess={refresh} token={token} />
