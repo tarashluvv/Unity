@@ -11,6 +11,7 @@ import {
   showSecondaryButton,
   hideSecondaryButton,
   hapticFeedback,
+  isDesktopApp,
 } from '@/lib/telegram-auth';
 
 interface User {
@@ -353,6 +354,13 @@ export default function CreateTaskModal({ isOpen, onClose, onSuccess }: CreateTa
             </div>
 
             {error && <p className="text-sm text-red-400 break-words">{error}</p>}
+
+            {isDesktopApp() && (
+              <div className="flex gap-3 pt-2">
+                <button type="button" onClick={handleClose} className="flex-1 py-3 rounded-xl bg-white/10 text-[#d7d7d7] text-sm font-medium">Отмена</button>
+                <button type="submit" disabled={isSubmitting} className="flex-1 py-3 rounded-xl bg-blue-600 text-white text-sm font-medium disabled:opacity-50">{isSubmitting ? 'Создание...' : 'Создать'}</button>
+              </div>
+            )}
           </form>
         </div>
       </div>

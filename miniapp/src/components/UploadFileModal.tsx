@@ -9,6 +9,7 @@ import {
   showSecondaryButton,
   hideSecondaryButton,
   hapticFeedback,
+  isDesktopApp,
 } from '@/lib/telegram-auth';
 
 const DIRECT_FILE_REGIONS = ['астана', 'алматы'];
@@ -501,7 +502,12 @@ export default function UploadFileModal({
 
             {error && <p className="text-sm text-red-400">{error}</p>}
 
-            {/* Footer buttons removed — submit/cancel handled by native Telegram MainButton + SecondaryButton */}
+            {isDesktopApp() && (
+              <div className="flex gap-3 pt-2">
+                <button type="button" onClick={onClose} className="flex-1 py-3 rounded-xl bg-white/10 text-[#d7d7d7] text-sm font-medium">Отмена</button>
+                <button type="submit" disabled={busy} className="flex-1 py-3 rounded-xl bg-blue-600 text-white text-sm font-medium disabled:opacity-50">{isSubmitting ? 'Загрузка...' : 'Загрузить'}</button>
+              </div>
+            )}
           </form>
         </div>
       </div>
