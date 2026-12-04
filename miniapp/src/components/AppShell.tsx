@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigation } from '@/contexts/NavigationContext';
 import BottomNavigation from '@/components/BottomNavigation';
-import SideNavigation from '@/components/SideNavigation';
+import DesktopNav from '@/components/DesktopNav';
 import { isDesktopApp } from '@/lib/telegram-auth';
 import { X } from 'lucide-react';
 
@@ -154,8 +154,8 @@ export default function AppShell() {
           </button>
         </div>
       )}
-      {showSideNav && <SideNavigation />}
-      <div className={showSideNav ? 'pl-64 min-h-screen' : ''}>
+      {showSideNav && <DesktopNav />}
+      <div className={showSideNav ? 'pt-20 min-h-screen' : ''}>
         {renderPage()}
       </div>
       {showBottomNav && <BottomNavigation />}
