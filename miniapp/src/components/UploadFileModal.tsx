@@ -307,7 +307,7 @@ export default function UploadFileModal({
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/60 z-50 backdrop-blur-sm" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/60 z-50 backdrop-blur-sm animate-fade-in" onClick={onClose} />
       <div className="fixed inset-x-4 top-[5%] bottom-[5%] z-50 max-w-lg mx-auto overflow-y-auto">
         <div className="bg-[#1c1c1e] rounded-3xl border border-gray-700/50 p-6">
           <div className="flex items-center justify-between mb-5">

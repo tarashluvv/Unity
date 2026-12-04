@@ -167,10 +167,10 @@ export default function CreateTaskModal({ isOpen, onClose, onSuccess }: CreateTa
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/60 z-50 backdrop-blur-sm" onClick={handleClose} />
+      <div className="fixed inset-0 bg-black/60 z-50 backdrop-blur-sm animate-fade-in" onClick={handleClose} />
 
       <div className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-50 max-w-lg mx-auto max-h-[90vh] overflow-y-auto rounded-3xl">
-        <div className="bg-[#1c1c1e] border border-gray-700/50 p-6 rounded-3xl">
+        <div className="bg-[#1c1c1e] border border-gray-700/50 p-6 rounded-3xl animate-scale-in">
           <div className="flex items-center justify-between mb-5">
             <h2 className="text-xl font-semibold text-[#d7d7d7]">Новая задача</h2>
             <button
