@@ -147,7 +147,7 @@ export default function TasksPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#2C2C2E] flex items-center justify-center">
+      <div className="min-h-screen bg-[#1c1c1e] flex items-center justify-center">
         <div className="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full" />
       </div>
     );
@@ -157,7 +157,7 @@ export default function TasksPage() {
     <div className="min-h-screen bg-[#2c2c2e] pb-20">
       {/* Header */}
       <div
-        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-700/50 px-4 pb-0"
+        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#1c1c1e] border-b border-gray-700/50 px-4 pb-0"
         style={{ paddingTop: 'calc(env(safe-area-inset-top) + 16px)' }}
       >
         <h1 className="text-2xl text-center font-semibold text-[#d7d7d7] tracking-tight mb-3">

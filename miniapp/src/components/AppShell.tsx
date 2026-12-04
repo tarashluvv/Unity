@@ -88,7 +88,7 @@ export default function AppShell() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#2C2C2E] flex items-center justify-center">
+      <div className="min-h-screen bg-[#1c1c1e] flex items-center justify-center">
         <div className="w-10 h-10 border-4 border-gray-600 border-t-blue-400 rounded-full" />
       </div>
     );

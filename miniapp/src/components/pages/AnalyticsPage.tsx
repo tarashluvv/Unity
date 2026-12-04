@@ -102,7 +102,7 @@ export default function AnalyticsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#2C2C2E] flex items-center justify-center pb-20">
+      <div className="min-h-screen bg-[#1c1c1e] flex items-center justify-center pb-20">
         <div className="w-10 h-10 border-4 border-gray-600 border-t-blue-400 rounded-full" />
       </div>
     );
@@ -110,7 +110,7 @@ export default function AnalyticsPage() {
 
   if (!analytics) {
     return (
-      <div className="min-h-screen bg-[#2C2C2E] flex items-center justify-center pb-20">
+      <div className="min-h-screen bg-[#1c1c1e] flex items-center justify-center pb-20">
         <p className="text-gray-400">Не удалось загрузить аналитику</p>
       </div>
     );
@@ -119,9 +119,9 @@ export default function AnalyticsPage() {
   const stats = analytics.overallStats;
 
   return (
-    <div className="min-h-screen bg-[#2C2C2E] pb-24">
+    <div className="min-h-screen bg-[#1c1c1e] pb-24">
       <div
-        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#2C2C2E]/80 backdrop-blur-md border-b border-gray-700/50 px-4 pb-4"
+        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#1c1c1e]/80 backdrop-blur-md border-b border-gray-700/50 px-4 pb-4"
         style={{
           paddingTop: 'calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top)) + 16px)',
         }}

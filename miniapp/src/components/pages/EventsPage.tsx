@@ -191,10 +191,10 @@ export default function EventsPage() {
       : 'Нет событий. Нажмите «Создать событие».';
 
   return (
-    <div className="min-h-screen bg-[#2C2C2E] pb-20">
+    <div className="min-h-screen bg-[#1c1c1e] pb-20">
       {/* Fixed Header */}
       <div
-        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-700/50 px-4 pb-2"
+        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#1c1c1e] border-b border-gray-700/50 px-4 pb-2"
         style={{ paddingTop: 'calc(env(safe-area-inset-top) + 16px)' }}
       >
         <div className="flex items-center justify-between mb-3">

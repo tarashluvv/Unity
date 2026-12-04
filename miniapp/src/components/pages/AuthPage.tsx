@@ -114,7 +114,7 @@ export default function AuthPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#2C2C2E] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[#1c1c1e] flex items-center justify-center p-4">
         <div className="w-full max-w-sm bg-white/5 border border-white/10 rounded-3xl p-6">
           <div className="w-16 h-16 bg-blue-600/20 border border-blue-500/30 rounded-full flex items-center justify-center mx-auto mb-6">
             <ShieldCheck size={32} className="text-blue-400" />
@@ -157,7 +157,7 @@ export default function AuthPage() {
   }
 
   if (checkingAuth) {
-    return <div className="min-h-screen bg-[#2C2C2E] flex items-center justify-center"><div className="w-10 h-10 border-4 border-gray-600 border-t-blue-400 rounded-full animate-spin" /></div>;
+    return <div className="min-h-screen bg-[#1c1c1e] flex items-center justify-center"><div className="w-10 h-10 border-4 border-gray-600 border-t-blue-400 rounded-full animate-spin" /></div>;
   }
 
   const BiometricIcon = biometricType === 'face' ? ScanFace : Fingerprint;
@@ -165,7 +165,7 @@ export default function AuthPage() {
   const iconColor: Record<BiometricState, string> = { idle: 'text-gray-500', checking: 'text-blue-400', success: 'text-green-400', failed: 'text-red-400', unavailable: 'text-gray-500', access_denied: 'text-orange-400' };
 
   return (
-    <div className="min-h-screen bg-[#2C2C2E] flex flex-col items-center justify-center p-6">
+    <div className="min-h-screen bg-[#1c1c1e] flex flex-col items-center justify-center p-6">
       <div className="w-24 h-24 rounded-full border-2 border-white/10 flex items-center justify-center mb-6 bg-white/5">
         {biometricState === 'success' ? <ShieldCheck size={44} className="text-green-400" /> : biometricState === 'access_denied' ? <ShieldX size={44} className="text-orange-400" /> : <BiometricIcon size={44} className={iconColor[biometricState]} />}
       </div>

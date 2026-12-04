@@ -148,16 +148,16 @@ export default function CityCampaignsPage({
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#2C2C2E] flex items-center justify-center">
+      <div className="min-h-screen bg-[#1c1c1e] flex items-center justify-center">
         <div className="w-10 h-10 border-4 border-gray-500 border-t-transparent rounded-full" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#2C2C2E] pb-24">
+    <div className="min-h-screen bg-[#1c1c1e] pb-24">
       <div
-        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-700/50 px-4 pb-3"
+        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#1c1c1e] border-b border-gray-700/50 px-4 pb-3"
         style={{
           paddingTop: 'calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top)) + 16px)',
         }}

@@ -139,10 +139,10 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#2C2C2E] pb-20">
+    <div className="min-h-screen bg-[#1c1c1e] pb-20">
       {/* Header */}
       <div
-        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-200 px-4 py-4"
+        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#1c1c1e] border-b border-gray-200 px-4 py-4"
         style={{ paddingTop: "calc(env(safe-area-inset-top) + 16px)" }}
       >
         <h1 className="text-2xl text-center font-semibold text-[#d7d7d7] tracking-tight">

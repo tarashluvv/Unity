@@ -156,17 +156,17 @@ export default function CampaignsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#2C2C2E] flex items-center justify-center pb-20">
+      <div className="min-h-screen bg-[#1c1c1e] flex items-center justify-center pb-20">
         <div className="w-12 h-12 border-4 border-gray-400 border-t-transparent rounded-full" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#2C2C2E] pb-20">
+    <div className="min-h-screen bg-[#1c1c1e] pb-20">
       {/* Header */}
       <div
-        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-400/50 px-4 flex items-end pb-4"
+        className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#1c1c1e] border-b border-gray-400/50 px-4 flex items-end pb-4"
         style={{
           paddingTop: 'calc(env(safe-area-inset-top) + 16px)',
           minHeight: 'calc(env(safe-area-inset-top) + 64px)',

@@ -45,8 +45,8 @@ export default function ActivistManagementPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#2C2C2E] pb-20">
-      <div className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#2C2C2E] border-b border-gray-700/50 px-4 pb-3" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 16px)' }}>
+    <div className="min-h-screen bg-[#1c1c1e] pb-20">
+      <div className="desktop-hide-header fixed top-0 left-0 w-full z-50 bg-[#1c1c1e] border-b border-gray-700/50 px-4 pb-3" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 16px)' }}>
         <h1 className="text-2xl text-center font-semibold text-[#d7d7d7] mb-3">Активисты</h1>
         <div className="flex gap-2 mb-3">
           <button onClick={() => setShowCreateModal(true)} className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl bg-blue-600 text-white text-sm"><Plus size={16}/>Добавить</button>
